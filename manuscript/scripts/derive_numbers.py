@@ -168,7 +168,7 @@ fast = rv["gpu_compute_times_s"][:3]; slow = rv["gpu_compute_times_s"][3:]
 put("rv_gb_fast_mean", st.mean(fast), ms); put("rv_gb_orig", orig, ms)
 put("rv_gb_fast_dev", abs(st.mean(fast) - orig) / orig * 100, x1)
 put("rv_gb_slow_min", min(slow), ms); put("rv_gb_slow_max", max(slow), ms)
-put("rv_gb_co", rv["speedup_compute_x"], x1)
+put("rv_gb_co", rv["speedup_compute_x"], x1); put("rv_gb_tr", rv["speedup_transfer_x"], x1)
 put("rv_gb_co_fast", rv["duckdb_mean_s"] / st.mean(fast), x1)
 put("rv_gb_mad", rv["max_abs_diff"], sci)
 rj = json.load(open(os.path.join(REV, "join_50M.json"), encoding="utf-8"))
