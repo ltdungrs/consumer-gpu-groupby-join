@@ -1,0 +1,4 @@
+WITH ORDER BY (round-1 query): mean=8.0487s times=[4.848292300011963, 6.660918999928981, 8.158532900037244, 9.794471500092186, 10.781052800011821]
+  output already sorted by rid (0..n-1 in order): True
+WITHOUT ORDER BY (round-2 fixed query): mean=2.0420s times=[1.9929246000247076, 2.2460546999936923, 2.0049648999702185, 1.9104661999735981, 2.0556101000402123]
+  output already sorted by rid (0..n-1 in order): False

@@ -1,0 +1,61 @@
+feature_044 round 6 (2026-11-11) -- recommended (not required) fix per research-producer's
+round-5 addendum (specs_learning/research_pipeline/review_feature044_round5.md): the
+P10b "fair" GPU-vs-DuckDB JOIN ratio was measured with n=1 on the DuckDB side, breaking
+the n>=3 convention every other DuckDB comparison in this file follows; the producer's
+own single-shot re-run got a near-tie (1.002x) where round 5 reported a clear win
+(1.161x), purely from ordinary variance landing close to the 1.0x boundary. Round 4's
+APPROVE does not depend on this fix; it is a rigor improvement within already-✅ P10b,
+not a new Component Tree Map leaf.
+
+Same machine (Lenovo Legion Y545, GTX 1660Ti). No paid resource started. No
+system-wide/admin install. No new pip installs. feature_042 not touched.
+
+Working directory for all commands below:
+D:\CODE\odoo-ltdungrs\specs_learning\experiment_data\feature_044_gpu_analytical_operators\round6_2026-11-11
+
+GPU state confirmed idle before starting (395 MiB used, 5572 MiB free, no python
+compute-app). Host RAM: 27.2 GB available.
+
+--- Step 1: reuse round5's cuda_driver.py / nvrtc_compile.py / hashjoin_build_probe.cu
+    unchanged (byte-identical, confirmed via sha256sum match to round5's files) ---
+Copied D:\...\round5_2026-11-11\code\{cuda_driver.py,nvrtc_compile.py,
+hashjoin_build_probe.cu,bench_p10b_ooc_join.py} into this round's code/ directory.
+
+--- Step 2: modify bench_p10b_ooc_join.py -- the ONLY code change this round ---
+duckdb_join_time() changed from calling each DuckDB query exactly once to repeating
+both the row-level and aggregate-only queries n_reps=3 times (plus one untimed warm-up
+of each, same warm-up discipline as the rest of this file), within a single
+connection, returning lists; the caller computes mean+std for both, matching the
+n>=3-with-variance convention every other DuckDB comparison in this file already
+follows (P02c/P07/P08/TPC-H/P10a). GPU-side timing (naive_sequential/overlapped) was
+NOT touched -- it was already n=3 in round 5.
+
+--- Step 3: smoke test at small scale (20M rows, 4 chunks) ---
+Temporarily edited N_TOTAL/CHUNK_ROWS to small values, ran directly from code/: 0
+mismatches, DuckDB n=3 timing worked mechanically (CREATE TEMP TABLE / DROP TABLE
+repeated correctly across reps within one connection). Restored constants to the real
+out-of-core values (900,000,000 rows / 20,000,000-row chunks) before the authoritative
+run.
+
+--- Step 4: full-scale run (900M rows, 7.2GB fact keys, exceeds 6GB VRAM) ---
+python code/bench_p10b_ooc_join.py > results/bench_p10b_ooc_join.json 2> logs/bench_p10b_ooc_join.stderr.log
+Exit code: 0.
+  DuckDB row-level (fair), n=3: 6.6855s / 7.0448s / 7.4034s -> mean 7.0446s, std 0.2931s
+  DuckDB aggregate-only (NOT fair), n=3: 5.3894s / 5.5451s / 5.5831s -> mean 5.5059s, std 0.0838s
+  naive_sequential (GPU), n=3: 8.5136s / 8.5236s / 8.1550s -> mean 8.3974s, std 0.1714s
+  overlapped (GPU), n=3: 6.2400s / 6.2580s / 6.2544s -> mean 6.2508s, std 0.0078s
+  overlap_speedup_x = 1.343
+  speedup_vs_duckdb_rowlevel_overlapped_x = 1.127 (GPU wins; holds rep-for-rep, not
+    just on the mean -- GPU's slowest rep, 6.258s, still beats DuckDB's fastest rep,
+    6.686s)
+  speedup_vs_duckdb_aggregate_only_overlapped_x_NOT_FAIR = 0.881 (still not a headline
+    number)
+  Correctness: 0 mismatches across every rep of both GPU variants; sparse-key check
+  44,933/50,000 correctly unmatched, 0 mismatches, identical to every prior round.
+
+GPU state confirmed idle after (nvidia-smi: 396 MiB used, no python compute-app) --
+no leftover device/pinned-host allocations.
+
+Seeds: numpy.random.default_rng(42) for the dimension table, seed=43 for the matching
+fact-key sample, seed=44 for the sparse-key correctness check -- all unchanged from
+round 5.

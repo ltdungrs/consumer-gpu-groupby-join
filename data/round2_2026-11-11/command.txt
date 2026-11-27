@@ -1,0 +1,102 @@
+feature_044 round 2 (2026-11-11) -- fixes 1-6 from research-producer's round-1 review
+(specs_learning/research_pipeline/review_feature044_round1.md). Same machine as round 1
+(Lenovo Legion Y545, GTX 1660Ti confirmed via nvidia-smi), same Python/CuPy/DuckDB
+versions (see round 1's logs/env_inventory.json; unchanged, re-confirmed by nvidia-smi
+spot checks throughout this round). No paid resource started. No system-wide/admin
+install. ONE local pip wheel installed this round: nvidia-cuda-cupti-cu12==12.9.79
+(same install pattern as nvidia-cuda-nvcc-cu12 etc. already in use -- NOT Nsight
+Compute itself, no admin-gated installer involved).
+
+Working directory for all commands below:
+D:\CODE\odoo-ltdungrs\specs_learning\experiment_data\feature_044_gpu_analytical_operators\round2_2026-11-11
+
+--- Fix 1 (P07a transcription error) ---
+No new run -- recomputed directly from round 1's results/P07_groupby_cardinality.json
+(duckdb_mean_s / gpu_compute_mean_s per scale), confirmed matches the file's own stored
+speedup_compute_x field and the reviewer's independently recomputed numbers exactly.
+Fixed the spec's Component Tree Map P07a bullet (prose only, no script needed).
+
+--- Fix 4, GROUP BY side: re-run DOT 11 P02c sweep (50,000 groups) with fixed harness ---
+python code/bench_dot11_reproduction_driver.py > results/dot11_reproduction.json 2> logs/dot11_reproduction.stderr.log
+exit code: 0
+(This single run also included a JOIN side using the round-1, pre-ORDER-BY-fix worker --
+that JOIN portion of the output is SUPERSEDED, see fix 4 JOIN re-run below and
+MANIFEST.md.)
+
+--- Investigation: quantify the ORDER BY overhead discovered while re-running JOIN ---
+python code/investigate_orderby_overhead.py > logs/investigate_orderby_overhead.stdout.log 2> logs/investigate_orderby_overhead.stderr.log
+exit code: 0
+Result: WITH ORDER BY mean=8.05s, WITHOUT ORDER BY mean=2.04s at 100,000,000 rows (~3.9x
+overhead); confirmed the un-ordered query's result is NOT guaranteed/typically NOT
+already in rid order (False in this run). This is DINH CHINH THU MUOI.
+
+--- Fixed join_point_worker.py (removes ORDER BY from timed query; fixes a
+    .data-vs-memoryview bug in the correctness-fallback argsort path found while
+    testing the fix) ---
+Smoke-tested: python code/join_point_worker.py 100000 2 smoke -- then
+python code/join_point_worker.py 5000000 2 smoke3 (the scale that first exposed the
+memoryview bug) -- both exit code 0, 0 oracle mismatches.
+
+--- Fix 4, JOIN side (also serves as the P08 JOIN-vs-DuckDB re-run) ---
+FIRST ATTEMPT (killed manually): python code/bench_join_hashjoin_driver_v2.py was
+launched via run_in_background WHILE the fused TPC-H SF=10 run (fix 5b, below) was
+still finishing -- nvidia-smi --query-compute-apps showed two concurrent python.exe
+processes. Task stopped (task_id b7nk1f3wu) before producing a results file.
+SECOND ATTEMPT: crashed with TypeError at n_rows=5,000,000 (the memoryview bug above,
+not yet fixed at that point) -- fixed join_point_worker.py, smoke-tested, retried.
+FINAL (clean) run, GPU confirmed idle first (nvidia-smi: no python compute-app, ~660
+MiB used, back near baseline):
+  python code/bench_join_hashjoin_driver_v2.py > results/P08_join_hashjoin_v2_noOrderBy.json 2> logs/P08_join_hashjoin_v2_noOrderBy.stderr.log
+  exit code: 0, wall time 219s
+
+--- Fix 5b: fused multi-aggregate TPC-H Q1 kernel ---
+python code/bench_tpch_q1_fused.py 1 5 > results/P11c_tpch_q1_fused_sf1.json 2> logs/P11c_tpch_q1_fused_sf1.stderr.log
+exit code: 0
+python code/bench_tpch_q1_fused.py 10 5 > results/P11c_tpch_q1_fused_sf10.json 2> logs/P11c_tpch_q1_fused_sf10.stderr.log
+FIRST ATTEMPT at SF=10 overlapped with the first (killed) attempt at the JOIN re-run
+above -- nvidia-smi showed two concurrent compute-apps PIDs during this run. Renamed
+its output to results/P11c_tpch_q1_fused_sf10_CONTAMINATED_discard.json (NOT used for
+any reported number) and re-ran cleanly after confirming GPU idle (747 MiB, no python
+compute-app):
+  python code/bench_tpch_q1_fused.py 10 5 > results/P11c_tpch_q1_fused_sf10.json 2> logs/P11c_tpch_q1_fused_sf10.stderr.log
+  exit code: 0 (clean run)
+
+--- Fix 5c (TPC-H Q3/Q18): feasibility assessment only, NOT implemented this round ---
+No script run. Assessed from the public TPC-H Q3 definition: Q3 requires joining THREE
+tables (customer, orders, lineitem, two real joins chained) plus a per-order
+(high-cardinality) GROUP BY plus ORDER BY+LIMIT -- a substantially larger undertaking
+than Q1's single-table filter+tiny-cardinality-group-by. Deferred honestly rather than
+rushed; see spec for the explicit reasoning and next-round priority note.
+
+--- Fix 5e: Nsight Compute/Systems privilege read-only check ---
+pip install nvidia-cuda-cupti-cu12   (local wheel, no admin, same pattern as nvcc wheel
+already in use) -- succeeded, version 12.9.79.
+powershell -File code/fix5e_registry_readonly_check.ps1 > logs/fix5e_registry_readonly_check.stdout.log 2>&1
+exit code: 0 -- READ-ONLY, no registry value written. Result: no NVreg_RestrictProfilingToAdminUsers-equivalent
+value found anywhere searched (device class key, NVTweak, Global, NvControlPanel2) --
+inconclusive by itself (Windows apparently does not expose this as a simple registry
+flag the way the Linux kernel module parameter does).
+python code/cupti_privilege_check.py > logs/fix5e_cupti_privilege_check.stdout.log 2> logs/fix5e_cupti_privilege_check.stderr.log
+exit code: 2 -- empirical attempt via the legacy CUPTI Events API (cuInit/cuCtxCreate
+via nvcuda.dll, already present; cuptiDeviceGetNumEventDomains via the newly-installed
+cupti64_2025.2.1.dll). Got CUPTI_ERROR_LEGACY_PROFILER_NOT_SUPPORTED (code 38) --an
+API-generation mismatch (this CUPTI version requires the newer Profiler Target
+API/NVPW for Turing+, not the legacy Events API), NOT a privilege signal. Did not
+proceed to the Profiler Target API (counter data image + config construction) --
+estimated to cost well beyond the 15-30 minute budget for this check; stopped here
+per the task's own fallback clause ("if inconclusive, the blocked conclusion stands
+unchanged"). No admin elevation requested or attempted at any point.
+
+--- Fix 6 (MANIFEST.md location table) ---
+No new run -- edited round 1's MANIFEST.md directly (moved the env_inventory.json row
+from the "results/" table to the "logs/" table, matching its actual on-disk location;
+hash was already correct).
+
+Seeds: numpy.random.default_rng(42) for all synthetic dimension/fact-table generation
+(same convention as round 1/DOT 8-11); TPC-H data is real dbgen-generated (DuckDB tpch
+extension), not seeded by us.
+
+GPU state discipline this round: nvidia-smi --query-gpu=memory.used,memory.total and
+--query-compute-apps checked BEFORE every GPU-using command after the concurrency
+incident above; confirmed idle (no python compute-app, memory.used back near the ~400
+MiB baseline) before each clean (re-)run reported as authoritative.

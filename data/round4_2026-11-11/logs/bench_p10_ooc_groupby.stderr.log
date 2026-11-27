@@ -1,0 +1,12 @@
+NVRTC compile log: ''
+Warm-up launch done (untimed).
+Generating 440,000,000 rows (7.04 GB in host RAM)...
+  generation took 3.4s
+Computing DuckDB oracle (GROUP BY SUM on the full 440M-row dataset)...
+  DuckDB oracle took 6.73s
+[naive_sequential] rep=0 elapsed=1.2870s throughput=3.419e+08 rows/s max_abs_diff=5.275e-11
+[naive_sequential] rep=1 elapsed=1.1878s throughput=3.704e+08 rows/s max_abs_diff=5.275e-11
+[naive_sequential] rep=2 elapsed=1.1903s throughput=3.697e+08 rows/s max_abs_diff=5.275e-11
+[overlapped] rep=0 elapsed=0.8161s throughput=5.392e+08 rows/s max_abs_diff=5.275e-11
+[overlapped] rep=1 elapsed=0.8328s throughput=5.284e+08 rows/s max_abs_diff=5.275e-11
+[overlapped] rep=2 elapsed=0.8327s throughput=5.284e+08 rows/s max_abs_diff=5.275e-11

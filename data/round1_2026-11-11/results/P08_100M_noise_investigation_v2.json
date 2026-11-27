@@ -1,0 +1,77 @@
+{
+  "hypothesis": "idle_sleep_before_kernel_mimics_duckdb_call",
+  "idle_sleep_s": 6.6,
+  "n_reps": 8,
+  "elapsed_s_list": [
+    0.3123550000600517,
+    0.29538899997714907,
+    0.27797309996094555,
+    0.2645726000191644,
+    0.2711602000053972,
+    0.26153679995331913,
+    0.2805251000681892,
+    0.28351769992150366
+  ],
+  "mean_s": 0.280878687495715,
+  "std_s": 0.015617639754962704,
+  "min_s": 0.26153679995331913,
+  "max_s": 0.3123550000600517,
+  "records": [
+    {
+      "rep": 0,
+      "elapsed_s": 0.3123550000600517,
+      "clk_before_sleep_sm_mhz": 1455,
+      "clk_after_sleep_sm_mhz": 360,
+      "clk_after_kernel_sm_mhz": 855
+    },
+    {
+      "rep": 1,
+      "elapsed_s": 0.29538899997714907,
+      "clk_before_sleep_sm_mhz": 855,
+      "clk_after_sleep_sm_mhz": 300,
+      "clk_after_kernel_sm_mhz": 855
+    },
+    {
+      "rep": 2,
+      "elapsed_s": 0.27797309996094555,
+      "clk_before_sleep_sm_mhz": 855,
+      "clk_after_sleep_sm_mhz": 300,
+      "clk_after_kernel_sm_mhz": 855
+    },
+    {
+      "rep": 3,
+      "elapsed_s": 0.2645726000191644,
+      "clk_before_sleep_sm_mhz": 1050,
+      "clk_after_sleep_sm_mhz": 300,
+      "clk_after_kernel_sm_mhz": 855
+    },
+    {
+      "rep": 4,
+      "elapsed_s": 0.2711602000053972,
+      "clk_before_sleep_sm_mhz": 855,
+      "clk_after_sleep_sm_mhz": 300,
+      "clk_after_kernel_sm_mhz": 855
+    },
+    {
+      "rep": 5,
+      "elapsed_s": 0.26153679995331913,
+      "clk_before_sleep_sm_mhz": 855,
+      "clk_after_sleep_sm_mhz": 300,
+      "clk_after_kernel_sm_mhz": 855
+    },
+    {
+      "rep": 6,
+      "elapsed_s": 0.2805251000681892,
+      "clk_before_sleep_sm_mhz": 855,
+      "clk_after_sleep_sm_mhz": 300,
+      "clk_after_kernel_sm_mhz": 855
+    },
+    {
+      "rep": 7,
+      "elapsed_s": 0.28351769992150366,
+      "clk_before_sleep_sm_mhz": 1140,
+      "clk_after_sleep_sm_mhz": 300,
+      "clk_after_kernel_sm_mhz": 855
+    }
+  ]
+}

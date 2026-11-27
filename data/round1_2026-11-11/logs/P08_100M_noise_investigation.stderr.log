@@ -1,0 +1,17 @@
+C:\Users\ltdun\AppData\Local\Programs\Python\Python311\Lib\site-packages\cupy\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+rep=0 elapsed=0.08671s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=54C temp_after=54C power_before=36.12W power_after=42.2W
+rep=1 elapsed=0.08661s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=54C temp_after=54C power_before=27.89W power_after=39.57W
+rep=2 elapsed=0.08659s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=54C temp_after=55C power_before=30.64W power_after=45.01W
+rep=3 elapsed=0.08702s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=55C temp_after=55C power_before=45.01W power_after=45.55W
+rep=4 elapsed=0.08759s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=55C temp_after=55C power_before=45.55W power_after=45.54W
+rep=5 elapsed=0.08698s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=55C temp_after=55C power_before=45.54W power_after=45.53W
+rep=6 elapsed=0.08604s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=55C temp_after=55C power_before=45.53W power_after=45.46W
+rep=7 elapsed=0.08761s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=55C temp_after=55C power_before=45.46W power_after=41.66W
+rep=8 elapsed=0.08717s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=55C temp_after=55C power_before=41.66W power_after=32.55W
+rep=9 elapsed=0.08762s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=55C temp_after=55C power_before=37.77W power_after=34.65W
+rep=10 elapsed=0.08687s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=55C temp_after=56C power_before=35.78W power_after=33.54W
+rep=11 elapsed=0.08715s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=56C temp_after=56C power_before=36.73W power_after=33.49W
+rep=12 elapsed=0.08697s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=56C temp_after=56C power_before=36.8W power_after=34.74W
+rep=13 elapsed=0.08585s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=55C temp_after=55C power_before=35.54W power_after=33.18W
+rep=14 elapsed=0.08802s clk_before_sm=1455MHz clk_after_sm=1455MHz temp_before=55C temp_after=55C power_before=37.01W power_after=37.26W

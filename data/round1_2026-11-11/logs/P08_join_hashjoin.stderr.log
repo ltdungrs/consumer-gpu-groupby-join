@@ -1,0 +1,7 @@
+Randomized execution order (indices into SCALES): [3, 4, 2, 0, 1]
+[P08] n_rows=50,000,000 done in 43.0s hj_c=0.07699s sm_c=0.06762s duckdb=2.5228s clk_before=[300 MHz, 405 MHz, 50, 4.90 W, 384 MiB] clk_after=[855 MHz, 6000 MHz, 56, 21.94 W, 384 MiB]
+[P08] n_rows=100,000,000 done in 102.6s hj_c=0.10591s sm_c=0.25316s duckdb=6.6569s clk_before=[855 MHz, 6000 MHz, 56, 21.94 W, 384 MiB] clk_after=[855 MHz, 5000 MHz, 59, 21.40 W, 382 MiB]
+[P08] n_rows=20,000,000 done in 18.0s hj_c=0.02913s sm_c=0.02664s duckdb=0.8592s clk_before=[855 MHz, 5000 MHz, 59, 21.29 W, 382 MiB] clk_after=[855 MHz, 6000 MHz, 59, 22.03 W, 381 MiB]
+[P08] n_rows=1,000,000 done in 2.5s hj_c=0.00190s sm_c=0.00135s duckdb=0.0456s clk_before=[855 MHz, 6000 MHz, 59, 22.03 W, 381 MiB] clk_after=[1455 MHz, 6000 MHz, 60, 25.25 W, 381 MiB]
+[P08] n_rows=5,000,000 done in 5.5s hj_c=0.00534s sm_c=0.00531s duckdb=0.2023s clk_before=[1455 MHz, 6000 MHz, 60, 25.20 W, 381 MiB] clk_after=[1455 MHz, 6000 MHz, 60, 25.04 W, 381 MiB]
+EXIT=0 DURATION=173s

@@ -1,0 +1,68 @@
+{
+  "key_space": 500000,
+  "dim_size": 50000,
+  "table_size": 131072,
+  "n_total_rows": 900000000,
+  "chunk_rows": 20000000,
+  "n_chunks": 45,
+  "total_fact_keys_bytes": 7200000000,
+  "total_fact_keys_gb": 7.2,
+  "gpu_vram_total_mib": 6144,
+  "sparse_key_correctness_check": {
+    "n_check": 50000,
+    "n_unmatched_oracle": 44933,
+    "n_matched_oracle": 5067,
+    "mismatches": 0
+  },
+  "duckdb_row_level_join_time_s_list": [
+    6.68552139995154,
+    7.044777399976738,
+    7.4033518000505865
+  ],
+  "duckdb_row_level_join_time_s_mean": 7.044550199992955,
+  "duckdb_row_level_join_time_s_std": 0.2930530777196783,
+  "duckdb_aggregate_only_time_s_list": [
+    5.389414299977943,
+    5.545101600000635,
+    5.583104099961929
+  ],
+  "duckdb_aggregate_only_time_s_mean": 5.505873333313502,
+  "duckdb_aggregate_only_time_s_std": 0.08379768228663084,
+  "results": {
+    "naive_sequential": {
+      "elapsed_s_list": [
+        8.513570800074376,
+        8.523567299940623,
+        8.15501589991618
+      ],
+      "mean_elapsed_s": 8.397384666643726,
+      "std_elapsed_s": 0.17142918230019064,
+      "throughput_rows_per_s": 107176226.37617157,
+      "mismatch_list": [
+        0,
+        0,
+        0
+      ],
+      "total_mismatches": 0
+    },
+    "overlapped": {
+      "elapsed_s_list": [
+        6.239960299921222,
+        6.257988200057298,
+        6.254385399981402
+      ],
+      "mean_elapsed_s": 6.250777966653307,
+      "std_elapsed_s": 0.007789372128807608,
+      "throughput_rows_per_s": 143982077.87915778,
+      "mismatch_list": [
+        0,
+        0,
+        0
+      ],
+      "total_mismatches": 0
+    }
+  },
+  "overlap_speedup_x": 1.3434143256154916,
+  "speedup_vs_duckdb_rowlevel_overlapped_x": 1.1269877505766912,
+  "speedup_vs_duckdb_aggregate_only_overlapped_x_NOT_FAIR": 0.8808300922999142
+}

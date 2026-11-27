@@ -1,0 +1,47 @@
+feature_044 round 3 (2026-11-11) -- fixes 1-4 from research-producer's round-2 review
+(specs_learning/research_pipeline/review_feature044_round2.md). Same machine as rounds
+1-2 (Lenovo Legion Y545, GTX 1660Ti confirmed via nvidia-smi). No paid resource started.
+No system-wide/admin install. No new pip installs this round.
+
+Working directory for the command below:
+D:\CODE\odoo-ltdungrs\specs_learning\experiment_data\feature_044_gpu_analytical_operators\round3_2026-11-11
+
+GPU state confirmed idle before starting (466 MiB used, no python compute-app via
+nvidia-smi --query-compute-apps).
+
+--- Fix 2: investigate the 20M-row hash-join anomaly ---
+python code/investigate_20m_hashjoin_anomaly.py > results/investigate_20m_hashjoin_anomaly.json 2> logs/investigate_20m_hashjoin_anomaly.stderr.log
+exit code: 0
+
+Result: Part A (15 isolated back-to-back hash-join reps at 20,000,000 rows, no CPU work
+interleaved) -- completely stable, 0.0082-0.0083s, SM clock pinned at 1455MHz (full
+boost) for all 15 reps. Part B (15 reps, one DuckDB JOIN call -- same dataset/query
+shape as the real benchmark loop -- immediately before each hash-join measurement) --
+stable for reps 0-5 (SM clock stays 1455MHz, ~0.0083s), then at rep 6 the SM clock drops
+to 375MHz and the hash-join measurement jumps to ~0.058s; for the remaining reps (6-14)
+the clock never returns to 1455MHz, settling in a 375-705MHz range with correspondingly
+erratic timing (0.058-0.190s). This conclusively reproduces, in isolation, the exact
+"stable-then-erratic" pattern seen in round 2's real 20M-row sweep point, and confirms
+it is the SAME GPU-clock-recovery-during-CPU-idle mechanism already established by
+round 1's P08c investigation of the 100M-row sort-merge noise -- not a hash-join-
+specific or 20M-specific defect.
+
+Fixes 1, 3 applied directly to
+specs_learning/feature_044_gpu_analytical_operators_group_by_join.md (editing only --
+no new experiments): fix 1 adds explicit superseding banners to the Component Tree Map
+P02c/P03b leaves (and their PHAN A citations, and the P11a multi-key comparison
+mentions) pointing to the ROUND 2/Fix 4 replacement numbers, matching the pattern
+already used for P08a; fix 3 re-confirms P10 at the front of the round-4 queue and
+records research-producer's stagnation-guard tracking note verbatim in context.
+
+Fix 4 (optional): confirmed PVLDB Volume 20 submission guidelines via WebFetch on
+https://www.vldb.org/2027/submission-guidelines.html -- live, published, with concrete
+2026-2027 dates (first deadline 2026-04-01, final VLDB-2027 opportunity 2027-03-01),
+matching every specific policy detail (12-page EA&B limit, monthly 1st-of-month 5pm
+Pacific deadline, reviews by the 15th of the next month, one revision round up to 2.5
+months) already cited from round 2. Spec's "CHUA XAC MINH" caveat on this point
+removed and replaced with the confirmed facts. No local script/artifact for this item
+beyond the spec text itself (a web read, not a reproducible local computation).
+
+Seeds: numpy.random.default_rng(42) for the investigation script's dimension/fact-table
+generation (same convention as rounds 1-2).

@@ -1,0 +1,117 @@
+{
+  "sf": 1.0,
+  "n_rows": 6001215,
+  "dbgen_time_s": 1.110000199987553,
+  "reps": 5,
+  "warmup_duckdb_s": 0.07762090000323951,
+  "warmup_gpu_transfer_s": 1.0930350999115035,
+  "warmup_gpu_compute_s": 0.049795800005085766,
+  "duckdb_times_s": [
+    0.05328829993959516,
+    0.05496989993844181,
+    0.0527882999740541,
+    0.053637399920262396,
+    0.05354510003235191
+  ],
+  "duckdb_mean_s": 0.05364579996094108,
+  "duckdb_std_s": 0.0007247846962363671,
+  "gpu_transfer_times_s": [
+    0.0900759999640286,
+    0.08538510010112077,
+    0.08854320005048066,
+    0.11514409992378205,
+    0.11601730005349964
+  ],
+  "gpu_transfer_mean_s": 0.09903314001858235,
+  "gpu_compute_times_s": [
+    0.04912700003478676,
+    0.04883809993043542,
+    0.050071800011210144,
+    0.07883500005118549,
+    0.078527299920097
+  ],
+  "gpu_compute_mean_s": 0.06107983998954296,
+  "gpu_compute_std_s": 0.014377531732993548,
+  "speedup_transfer_x": 0.5416954360012729,
+  "speedup_compute_x": 0.878289792018535,
+  "duckdb_result": {
+    "AF": {
+      "sum_qty": 37734107.0,
+      "sum_base_price": 56586554400.73,
+      "sum_disc_price": 53758257134.87,
+      "sum_charge": 55909065222.82769,
+      "count_order": 1478493
+    },
+    "NF": {
+      "sum_qty": 991417.0,
+      "sum_base_price": 1487504710.38,
+      "sum_disc_price": 1413082168.0541,
+      "sum_charge": 1469649223.194375,
+      "count_order": 38854
+    },
+    "NO": {
+      "sum_qty": 74476040.0,
+      "sum_base_price": 111701729697.74,
+      "sum_disc_price": 106118230307.6056,
+      "sum_charge": 110367043872.49701,
+      "count_order": 2920374
+    },
+    "RF": {
+      "sum_qty": 37719753.0,
+      "sum_base_price": 56568041380.9,
+      "sum_disc_price": 53741292684.604,
+      "sum_charge": 55889619119.83193,
+      "count_order": 1478870
+    }
+  },
+  "gpu_result": {
+    "AF": {
+      "sum_qty": 37734107.0,
+      "sum_base_price": 56586554400.73001,
+      "sum_disc_price": 53758257134.86509,
+      "sum_charge": 55909065222.82553,
+      "count_order": 1478493
+    },
+    "NF": {
+      "sum_qty": 991417.0,
+      "sum_base_price": 1487504710.379996,
+      "sum_disc_price": 1413082168.054104,
+      "sum_charge": 1469649223.1943603,
+      "count_order": 38854
+    },
+    "NO": {
+      "sum_qty": 74476040.0,
+      "sum_base_price": 111701729697.73538,
+      "sum_disc_price": 106118230307.61209,
+      "sum_charge": 110367043872.49219,
+      "count_order": 2920374
+    },
+    "RF": {
+      "sum_qty": 37719753.0,
+      "sum_base_price": 56568041380.904305,
+      "sum_disc_price": 53741292684.60379,
+      "sum_charge": 55889619119.82968,
+      "count_order": 1478870
+    }
+  },
+  "max_abs_diffs_by_field": {
+    "('A', 'F').sum_qty": 0.0,
+    "('A', 'F').sum_base_price": 7.62939453125e-06,
+    "('A', 'F').sum_disc_price": 0.004913330078125,
+    "('A', 'F').sum_charge": 0.00215911865234375,
+    "('N', 'F').sum_qty": 0.0,
+    "('N', 'F').sum_base_price": 4.0531158447265625e-06,
+    "('N', 'F').sum_disc_price": 4.0531158447265625e-06,
+    "('N', 'F').sum_charge": 1.4781951904296875e-05,
+    "('N', 'O').sum_qty": 0.0,
+    "('N', 'O').sum_base_price": 0.0046234130859375,
+    "('N', 'O').sum_disc_price": 0.0064849853515625,
+    "('N', 'O').sum_charge": 0.00482177734375,
+    "('R', 'F').sum_qty": 0.0,
+    "('R', 'F').sum_base_price": 0.004302978515625,
+    "('R', 'F').sum_disc_price": 0.00020599365234375,
+    "('R', 'F').sum_charge": 0.00225067138671875
+  },
+  "max_abs_diff_overall": 0.0064849853515625,
+  "mismatched_keys": []
+}

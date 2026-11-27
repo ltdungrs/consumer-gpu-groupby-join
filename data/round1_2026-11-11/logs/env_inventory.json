@@ -1,0 +1,13 @@
+{
+  "timestamp_utc": "2026-11-11T11:53:50.806077+00:00",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "cupy_version": "14.2.0",
+  "duckdb_version": "2.0.0",
+  "numpy_version": "2.2.6",
+  "cpu_logical_count": 12,
+  "cupy_device_count": 1,
+  "cupy_device_name": "NVIDIA GeForce GTX 1660 Ti",
+  "nvidia_smi_snapshot": "name, driver_version, memory.used [MiB], memory.total [MiB], clocks.current.sm [MHz], clocks.max.sm [MHz], power.draw [W]\nNVIDIA GeForce GTX 1660 Ti, 591.86, 407 MiB, 6144 MiB, 300 MHz, 2100 MHz, 4.01 W",
+  "duckdb_threads_setting": 12
+}

@@ -1,0 +1,62 @@
+feature_044 round 1 (2026-11-11) — P07/P08/P11/P12 execution record
+Machine: Lenovo Legion Y545 (Machine 1 per CLAUDE.md / Machine 2 physically — this is the
+machine the orchestrator confirmed has the real GTX 1660Ti; see env_inventory.json for the
+verified nvidia-smi/cupy/duckdb snapshot taken at the start of this round).
+Python 3.11.9 native Windows (no Docker/WSL2), CuPy 14.2.0, DuckDB 2.0.0, NumPy 2.2.6.
+No paid resource started. No system-wide/admin install performed.
+
+Working directory for all commands below:
+D:\CODE\odoo-ltdungrs\specs_learning\experiment_data\feature_044_gpu_analytical_operators\round1_2026-11-11
+
+--- 0. Environment inventory ---
+python code/env_inventory.py > logs/env_inventory.json 2> logs/env_inventory.stderr.log
+exit code: 0
+
+--- 1. P07 (final, used for reporting) ---
+python code/bench_groupby_cardinality_driver.py > results/P07_groupby_cardinality.json 2> logs/P07_groupby_cardinality.stderr.log
+exit code: 0, wall time 44s
+(earlier draft run via code/bench_groupby_cardinality.py was discarded after discovering
+~6.4x cross-point timing contamination from running all 9 points in one long-lived
+process -- see MANIFEST.md "SUPERSEDED" note. That draft's result file was overwritten
+by the driver run above; nothing from the draft run appears in the spec.)
+
+--- 2. P08 (final, used for reporting) ---
+python code/bench_join_hashjoin_driver.py > results/P08_join_hashjoin.json 2> logs/P08_join_hashjoin.stderr.log
+exit code: 0, wall time 173s
+(An EARLIER attempt at this same command was killed manually mid-run after observing
+DuckDB join timings an order of magnitude slower than DOT 11's convention at 50M rows --
+root cause: join_point_worker.py's duckdb_join() originally used .fetchall(), which
+materializes one Python tuple per row and is catastrophically slow at tens of millions of
+rows. Fixed to use .fetchnumpy() (columnar numpy/masked-array result) before the run
+recorded above. Same fix applied to groupby_point_worker.py and workload_point_worker.py
+before producing the P07/P11 numbers used in the spec.)
+
+--- 3. P08 100M-row noise investigation (both parts) ---
+python code/investigate_100m_join_noise.py > results/P08_100M_noise_investigation.json 2> logs/P08_100M_noise_investigation.stderr.log
+exit code: 0
+python code/investigate_100m_join_noise_v2.py > results/P08_100M_noise_investigation_v2.json 2> logs/P08_100M_noise_investigation_v2.stderr.log
+exit code: 0
+
+--- 4. P11 multi-key + skew workload ---
+python code/bench_workload_driver.py > results/P11_workload.json 2> logs/P11_workload.stderr.log
+exit code: 0, wall time 48s
+
+--- 5. P11 TPC-H Q1 (real dbgen data via DuckDB's own tpch extension) ---
+python code/bench_tpch_q1.py 1 5 > results/P11_tpch_q1_sf1.json 2> logs/P11_tpch_q1_sf1.stderr.log
+exit code: 0
+python code/bench_tpch_q1.py 10 5 > results/P11_tpch_q1_sf10.json 2> logs/P11_tpch_q1_sf10.stderr.log
+exit code: 0
+
+--- 6. P12 profiling proxy (Nsight Compute/Systems confirmed unavailable -- see spec) ---
+python code/profiling_proxy.py > results/P12_profiling_proxy.json 2> logs/P12_profiling_proxy.stderr.log
+exit code: 0
+
+Seeds: numpy.random.default_rng(42) for all dimension/fact-table generation (same seed
+convention as DOT 8/10/11); join_point_worker.py additionally uses seed=43 for the timed
+"matching" fact-key sample and seed=44 for the sparse-random correctness-check sample
+(documented in that file).
+
+No GPU/driver/system state was modified. nvidia-smi confirmed idle VRAM before and after
+the whole round: ~380-410 MiB used out of 6144 MiB total (baseline processes only), no
+leftover python/cupy compute process (`nvidia-smi --query-compute-apps` showed none after
+the round completed).

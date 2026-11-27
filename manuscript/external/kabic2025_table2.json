@@ -1,0 +1,33 @@
+{
+ "_source": "Kabic, Wu, Dann, Alonso. Powerful GPUs or Fast Interconnects. PVLDB 18(11):4350-4363, 2025. doi:10.14778/3749646.3749698. Table 2 (page 4354), block 'H2O-G BENCHMARK, G1_1e8_1e2_5_0 (4.9 GB, CSV)'. Read from specs_learning/documents/feature_044_papers/kabic2025-powerful-gpus-or-fast/paper_01.pdf with pdftotext -layout on 2026-11-28.",
+ "_dataset": "H2O-G G1_1e8_1e2_5_0: 1e8 rows; Q1 groups by id1 (K=100 groups), Q2 groups by id1,id2 (K*K=10,000 groups). Keys are string columns in the H2O-G data set.",
+ "rows": 100000000,
+ "q1_groups": 100,
+ "q2_groups": 10000,
+ "compute_ms": {
+  "Q1": {
+   "A100": 14,
+   "H100": 6,
+   "H200": 8,
+   "RTX3090": 18
+  },
+  "Q2": {
+   "A100": 23,
+   "H100": 11,
+   "H200": 11,
+   "RTX3090": 25
+  }
+ },
+ "total_ms": {
+  "Q1": {
+   "C1_PCIe3_A100": 284,
+   "C4_PCIe4_RTX3090": 100
+  },
+  "Q2": {
+   "C1_PCIe3_A100": 481,
+   "C4_PCIe4_RTX3090": 138
+  }
+ },
+ "configs_quote": "Table 1: 1 = PCIe3+A100, 2 = PCIe5+H100, 3 = GH200 (NVLink4+H200), 4 = PCIe4+RTX3090",
+ "note": "'PCIe 3.0 + RTX3090' appears in the paper only as the reference point of model predictions (Figure 7), not as a measured configuration. Kabic et al. use no CPU database engine baseline (grep -c -i duckdb on the full text = 0, investor_final_verdict_2026-11-25.md C3)."
+}

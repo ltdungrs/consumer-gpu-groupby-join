@@ -1,0 +1,10 @@
+﻿=== GPU driver registry key: 0000 ===
+DriverDesc = NVIDIA GeForce GTX 1660 Ti
+(no match above means: no such value exists under this key)
+=== Other known NVIDIA driver registry locations checked ===
+--- HKLM:\SOFTWARE\NVIDIA Corporation\Global\NVTweak ---
+isFirstSyncFirstSession = 0
+--- HKLM:\SOFTWARE\NVIDIA Corporation\Global ---
+ClientUUID = {BA1A3021-8905-4ACF-ABEC-C942A26694AB}
+--- HKLM:\SOFTWARE\NVIDIA Corporation\NvControlPanel2\Client ---
+(path not found)

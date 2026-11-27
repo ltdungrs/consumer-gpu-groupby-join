@@ -1,0 +1,82 @@
+feature_044 round 4 (2026-11-11) -- P10 [ALGO-CUDA], the sole remaining blocking
+criterion per research-producer's round-3 review
+(specs_learning/research_pipeline/review_feature044_round3.md). Same machine
+(Lenovo Legion Y545, GTX 1660Ti, 6144 MiB VRAM, driver 591.86). No paid resource
+started. No system-wide/admin install -- only local, already-present toolchain pieces
+used (pip-installed nvidia-cuda-nvrtc-cu12/nvidia-cuda-nvcc-cu12 wheels from earlier
+rounds; a PRE-EXISTING Visual Studio 2019 Build Tools cl.exe install found on this
+machine, not installed for this task).
+
+Working directory for all commands below:
+D:\CODE\odoo-ltdungrs\specs_learning\experiment_data\feature_044_gpu_analytical_operators\round4_2026-11-11
+
+GPU state confirmed idle before starting (469 MiB used, 5498 MiB free, no python
+compute-app via nvidia-smi --query-compute-apps).
+
+--- Step 1: toolchain feasibility check (per the task brief's explicit request, BEFORE
+    committing to an implementation approach) ---
+python code/toolchain_check.py > logs/toolchain_check.stdout.log 2> logs/toolchain_check.stderr.log
+FIRST ATTEMPT: exit code 3 (NVRTC compile step failed: "failed to open
+nvrtc-builtins64_129.dll" despite that file existing in the same folder as the NVRTC
+DLL being loaded). Fixed by also prepending that folder to PATH (not just
+os.add_dll_directory) before loading the DLL -- see MANIFEST.md "What was tried and
+discarded".
+SECOND ATTEMPT (after the fix, same command): exit code 0.
+
+Findings (all from this script's own stderr log):
+  - `where nvcc` and `where cl` both fail -- neither on PATH.
+  - No nvcc.exe found anywhere under the pip-installed nvidia-cuda-nvcc-cu12 wheel
+    (only ptxas.exe + nvvm backend DLL + headers) -- CONFIRMED: no standalone nvcc.exe
+    compiler driver exists on this machine without installing the full CUDA Toolkit
+    (a system-level install, forbidden without explicit approval; not attempted).
+  - cl.exe (MSVC host compiler) DOES exist, via a pre-existing Visual Studio 2019
+    Build Tools installation (not installed for this task).
+  - NVRTC, invoked directly via ctypes (zero CuPy objects), successfully compiled a
+    trivial CUDA C++ kernel to PTX; that PTX was then loaded and launched via the raw
+    CUDA Driver API (nvcuda.dll via ctypes: cuModuleLoadData, cuLaunchKernel,
+    cuMemAlloc_v2, cuMemcpyDtoH_v2) and produced the correct result (42) -- CONFIRMED
+    end-to-end viable path with zero CuPy memory pool / launch API involvement.
+CONCLUSION carried into the implementation: NVRTC (direct ctypes) for device-kernel
+compilation + raw CUDA Driver API (direct ctypes) for ALL memory/stream/launch
+management is the achievable "not through CuPy" path on this machine; true
+nvcc.exe-based offline .cu compilation is NOT achievable without a forbidden
+system-level install.
+
+--- Step 2: smoke test the out-of-core engine at small scale (20M rows, 4 chunks) ---
+Temporarily edited bench_p10_ooc_groupby.py's N_TOTAL/CHUNK_ROWS constants to small
+values, ran directly (python bench_p10_ooc_groupby.py from the code/ directory,
+stdout to terminal), confirmed: 0 max_abs_diff beyond float64 noise (5.1e-13) against
+the DuckDB oracle, overlap variant 1.36x faster than naive_sequential. Restored the
+constants to the real out-of-core values (440,000,000 rows / 20,000,000-row chunks)
+before the authoritative run below.
+
+--- Step 3: full-scale out-of-core run (440M rows, 7.04 GB, exceeds 6 GB VRAM) ---
+python code/bench_p10_ooc_groupby.py > results/bench_p10_ooc_groupby.json 2> logs/bench_p10_ooc_groupby.stderr.log
+FIRST ATTEMPT (before adding n=3 repetitions): exit code 0, single-rep result (naive
+1.2955s, overlapped 0.8224s, overlap speedup 1.575x, vs-DuckDB 8.27x) -- discarded in
+favor of the repeated version below for proper variance reporting; this single-rep
+run's numbers are consistent with (not contradicted by) the n=3 numbers kept as
+authoritative.
+SECOND (kept, authoritative) run, after adding n=3 repetitions per engine variant
+(same command as above, output file overwritten): exit code 0.
+  naive_sequential: 1.2870s / 1.1878s / 1.1903s -> mean 1.2217s, std 0.0462s
+  overlapped:       0.8161s / 0.8328s / 0.8327s -> mean 0.8272s, std 0.0078s
+  overlap_speedup_x = 1.477
+  DuckDB oracle (GROUP BY SUM on the same full 440M-row dataset): 6.73s
+  speedup_vs_duckdb_overlapped_x = 8.14
+  max_abs_diff vs. DuckDB oracle: 5.275e-11, identical across all 6 (3+3) reps of both
+  variants -- float64 summation-order noise, not a correctness defect (consistent
+  with every other GROUP BY+SUM result in this file).
+
+GPU state confirmed idle after (nvidia-smi: 469 MiB used, no python compute-app) --
+no leftover device/pinned-host allocations.
+
+--- Spec fix (cosmetic, non-blocking, from round-3 review) ---
+Softened the round-3 "KHÔNG BAO GIỜ phục hồi" (never recovers) phrasing in
+specs_learning/feature_044_gpu_analytical_operators_group_by_join.md to describe that
+specific run rather than an absolute law, per research-producer's round-3 observation
+that their own independent re-run showed brief partial recovery at a couple of reps.
+No new experiment for this item -- text edit only.
+
+Seeds: numpy.random.default_rng(42) for the 440M-row fact-table generation (same
+convention as rounds 1-3).

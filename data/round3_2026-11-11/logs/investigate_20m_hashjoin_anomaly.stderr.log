@@ -1,0 +1,34 @@
+C:\Users\ltdun\AppData\Local\Programs\Python\Python311\Lib\site-packages\cupy\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+  warnings.warn(
+=== Part A: isolated back-to-back hash-join at 20M rows ===
+[PartA] rep=0 elapsed=0.00824s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=1 elapsed=0.00821s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=2 elapsed=0.00825s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=3 elapsed=0.00833s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=4 elapsed=0.00825s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=5 elapsed=0.00828s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=6 elapsed=0.00826s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=7 elapsed=0.00823s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=8 elapsed=0.00826s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=9 elapsed=0.00827s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=10 elapsed=0.00824s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=11 elapsed=0.00831s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=12 elapsed=0.00826s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=13 elapsed=0.00818s clk_before=1455MHz clk_after=1455MHz
+[PartA] rep=14 elapsed=0.00827s clk_before=1455MHz clk_after=1455MHz
+=== Part B: hash-join interleaved with DuckDB JOIN calls at 20M rows ===
+[PartB] rep=0 duckdb=0.3758s elapsed=0.00837s clk_before=1455MHz clk_after=1455MHz
+[PartB] rep=1 duckdb=0.3619s elapsed=0.00836s clk_before=1455MHz clk_after=1455MHz
+[PartB] rep=2 duckdb=0.3362s elapsed=0.00834s clk_before=1455MHz clk_after=1455MHz
+[PartB] rep=3 duckdb=0.3402s elapsed=0.00827s clk_before=1455MHz clk_after=1455MHz
+[PartB] rep=4 duckdb=0.3711s elapsed=0.00823s clk_before=1455MHz clk_after=1455MHz
+[PartB] rep=5 duckdb=0.3525s elapsed=0.00834s clk_before=1455MHz clk_after=1455MHz
+[PartB] rep=6 duckdb=0.3671s elapsed=0.05835s clk_before=375MHz clk_after=375MHz
+[PartB] rep=7 duckdb=0.3616s elapsed=0.05859s clk_before=375MHz clk_after=375MHz
+[PartB] rep=8 duckdb=0.3421s elapsed=0.18955s clk_before=375MHz clk_after=480MHz
+[PartB] rep=9 duckdb=0.3412s elapsed=0.19097s clk_before=495MHz clk_after=600MHz
+[PartB] rep=10 duckdb=0.3987s elapsed=0.05884s clk_before=675MHz clk_after=675MHz
+[PartB] rep=11 duckdb=0.4034s elapsed=0.05888s clk_before=675MHz clk_after=675MHz
+[PartB] rep=12 duckdb=0.3299s elapsed=0.18998s clk_before=450MHz clk_after=450MHz
+[PartB] rep=13 duckdb=0.3816s elapsed=0.05880s clk_before=705MHz clk_after=705MHz
+[PartB] rep=14 duckdb=0.3598s elapsed=0.05867s clk_before=705MHz clk_after=705MHz

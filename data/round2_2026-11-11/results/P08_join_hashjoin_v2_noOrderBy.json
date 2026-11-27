@@ -1,0 +1,462 @@
+[
+  {
+    "label": "P08-v2-noOrderBy",
+    "n_rows": 1000000,
+    "reps": 5,
+    "key_space": 500000,
+    "dim_size": 50000,
+    "warmup_hashjoin_transfer_s": 0.1362460000673309,
+    "warmup_hashjoin_compute_s": 0.0009553000563755631,
+    "warmup_sortmerge_transfer_s": 0.0059287999756634235,
+    "warmup_sortmerge_compute_s": 0.0004689999623224139,
+    "warmup_duckdb_s": 0.009510800009593368,
+    "duckdb_times_s": [
+      0.026275900076143444,
+      0.027847300050780177,
+      0.024406300042755902,
+      0.023931700037792325,
+      0.02429949992801994
+    ],
+    "duckdb_mean_s": 0.025352140027098357,
+    "duckdb_std_s": 0.0014899308970136914,
+    "duckdb_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hashjoin_transfer_times_s": [
+      0.007319999975152314,
+      0.006894299993291497,
+      0.006672400049865246,
+      0.006891599972732365,
+      0.006963199935853481
+    ],
+    "hashjoin_transfer_mean_s": 0.0069482999853789805,
+    "hashjoin_compute_times_s": [
+      0.0019150000298395753,
+      0.0023999999975785613,
+      0.002370000001974404,
+      0.002162400051020086,
+      0.002090199966914952
+    ],
+    "hashjoin_compute_mean_s": 0.0021875200094655157,
+    "hashjoin_compute_std_s": 0.00018045278346660686,
+    "hashjoin_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sortmerge_transfer_times_s": [
+      0.0054206999484449625,
+      0.0051905999425798655,
+      0.006324999965727329,
+      0.005144999944604933,
+      0.0052368000615388155
+    ],
+    "sortmerge_transfer_mean_s": 0.0054636199725791815,
+    "sortmerge_compute_times_s": [
+      0.0018650999991223216,
+      0.0014758000615984201,
+      0.0021483999444171786,
+      0.0018210000125691295,
+      0.001768199959769845
+    ],
+    "sortmerge_compute_mean_s": 0.0018156999954953789,
+    "sortmerge_compute_std_s": 0.00021491669316689948,
+    "sortmerge_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "speedup_hashjoin_transfer_x": 3.6486824231028905,
+    "speedup_hashjoin_compute_x": 11.589443715896676,
+    "speedup_sortmerge_transfer_x": 4.640172661044452,
+    "speedup_sortmerge_compute_x": 13.962736184389048,
+    "correctness_sparse_check": {
+      "n_check": 50000,
+      "n_unmatched_oracle": 44933,
+      "n_matched_oracle": 5067,
+      "hashjoin_value_mismatches": 0,
+      "hashjoin_matched_flag_mismatches": 0,
+      "sortmerge_value_mismatches": 0,
+      "sortmerge_matched_flag_mismatches": 0
+    },
+    "wall_clock_subprocess_s": 3.02569580078125,
+    "clock_before": "1890 MHz, 6000 MHz, 63, 36.60 W, 363 MiB",
+    "clock_after": "1455 MHz, 6000 MHz, 62, 26.34 W, 363 MiB"
+  },
+  {
+    "label": "P08-v2-noOrderBy",
+    "n_rows": 5000000,
+    "reps": 5,
+    "key_space": 500000,
+    "dim_size": 50000,
+    "warmup_hashjoin_transfer_s": 0.1489389999769628,
+    "warmup_hashjoin_compute_s": 0.0008652000688016415,
+    "warmup_sortmerge_transfer_s": 0.004722399986349046,
+    "warmup_sortmerge_compute_s": 0.0003011999651789665,
+    "warmup_duckdb_s": 0.00994610006455332,
+    "duckdb_times_s": [
+      0.10488090000580996,
+      0.10666599997784942,
+      0.10935770010109991,
+      0.10178899997845292,
+      0.11060410004574805
+    ],
+    "duckdb_mean_s": 0.10665954002179205,
+    "duckdb_std_s": 0.0031535815812316426,
+    "duckdb_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hashjoin_transfer_times_s": [
+      0.03716099995654076,
+      0.025955899967812,
+      0.027020299923606217,
+      0.023725199978798628,
+      0.027852200088091195
+    ],
+    "hashjoin_transfer_mean_s": 0.028342919982969762,
+    "hashjoin_compute_times_s": [
+      0.005738700041547418,
+      0.005529699963517487,
+      0.005541200051084161,
+      0.005710200057365,
+      0.005577299976721406
+    ],
+    "hashjoin_compute_mean_s": 0.005619420018047094,
+    "hashjoin_compute_std_s": 8.764803345489737e-05,
+    "hashjoin_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sortmerge_transfer_times_s": [
+      0.026333100046031177,
+      0.03365630004554987,
+      0.023940899991430342,
+      0.026758800027891994,
+      0.025232199928723276
+    ],
+    "sortmerge_transfer_mean_s": 0.027184260007925332,
+    "sortmerge_compute_times_s": [
+      0.005351700005121529,
+      0.005514299962669611,
+      0.005269100074656308,
+      0.005709800054319203,
+      0.005219600046984851
+    ],
+    "sortmerge_compute_mean_s": 0.005412900028750301,
+    "sortmerge_compute_std_s": 0.00017900856092476416,
+    "sortmerge_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "speedup_hashjoin_transfer_x": 3.7631810725881425,
+    "speedup_hashjoin_compute_x": 18.98052462340397,
+    "speedup_sortmerge_transfer_x": 3.923577099052775,
+    "speedup_sortmerge_compute_x": 19.704694240661414,
+    "correctness_sparse_check": {
+      "n_check": 50000,
+      "n_unmatched_oracle": 44933,
+      "n_matched_oracle": 5067,
+      "hashjoin_value_mismatches": 0,
+      "hashjoin_matched_flag_mismatches": 0,
+      "sortmerge_value_mismatches": 0,
+      "sortmerge_matched_flag_mismatches": 0
+    },
+    "wall_clock_subprocess_s": 7.177943468093872,
+    "clock_before": "300 MHz, 405 MHz, 57, 7.09 W, 655 MiB",
+    "clock_after": "1455 MHz, 6000 MHz, 60, 25.62 W, 654 MiB"
+  },
+  {
+    "label": "P08-v2-noOrderBy",
+    "n_rows": 20000000,
+    "reps": 5,
+    "key_space": 500000,
+    "dim_size": 50000,
+    "warmup_hashjoin_transfer_s": 0.13892769999802113,
+    "warmup_hashjoin_compute_s": 0.0008812999585643411,
+    "warmup_sortmerge_transfer_s": 0.00523910007905215,
+    "warmup_sortmerge_compute_s": 0.0003223000094294548,
+    "warmup_duckdb_s": 0.008596200030297041,
+    "duckdb_times_s": [
+      0.38641789997927845,
+      0.38648900005500764,
+      0.36850830004550517,
+      0.3789158998988569,
+      0.41695660003460944
+    ],
+    "duckdb_mean_s": 0.38745754000265153,
+    "duckdb_std_s": 0.016150831398994314,
+    "duckdb_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hashjoin_transfer_times_s": [
+      0.3393722000764683,
+      0.17359849996864796,
+      0.1630615999456495,
+      0.17277280008420348,
+      0.16869219997897744
+    ],
+    "hashjoin_transfer_mean_s": 0.20349946001078933,
+    "hashjoin_compute_times_s": [
+      0.01675569999497384,
+      0.06637560005765408,
+      0.08824860001914203,
+      0.08778100006747991,
+      0.08873760001733899
+    ],
+    "hashjoin_compute_mean_s": 0.06957970003131778,
+    "hashjoin_compute_std_s": 0.027739796387562285,
+    "hashjoin_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sortmerge_transfer_times_s": [
+      0.09962650004308671,
+      0.09871089993976057,
+      0.09368920000270009,
+      0.09442340000532568,
+      0.12143930001184344
+    ],
+    "sortmerge_transfer_mean_s": 0.1015778600005433,
+    "sortmerge_compute_times_s": [
+      0.017359600053168833,
+      0.017797500011511147,
+      0.0188833000138402,
+      0.018199800048023462,
+      0.018856499926187098
+    ],
+    "sortmerge_compute_mean_s": 0.018219340010546148,
+    "sortmerge_compute_std_s": 0.0005940200726080227,
+    "sortmerge_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "speedup_hashjoin_transfer_x": 1.9039733077528016,
+    "speedup_hashjoin_compute_x": 5.568542834019939,
+    "speedup_sortmerge_transfer_x": 3.814389671140731,
+    "speedup_sortmerge_compute_x": 21.266277470993693,
+    "correctness_sparse_check": {
+      "n_check": 50000,
+      "n_unmatched_oracle": 44933,
+      "n_matched_oracle": 5067,
+      "hashjoin_value_mismatches": 0,
+      "hashjoin_matched_flag_mismatches": 0,
+      "sortmerge_value_mismatches": 0,
+      "sortmerge_matched_flag_mismatches": 0
+    },
+    "wall_clock_subprocess_s": 25.1190128326416,
+    "clock_before": "1455 MHz, 6000 MHz, 62, 26.34 W, 363 MiB",
+    "clock_after": "1455 MHz, 6000 MHz, 62, 26.41 W, 373 MiB"
+  },
+  {
+    "label": "P08-v2-noOrderBy",
+    "n_rows": 50000000,
+    "reps": 5,
+    "key_space": 500000,
+    "dim_size": 50000,
+    "warmup_hashjoin_transfer_s": 0.14738710003439337,
+    "warmup_hashjoin_compute_s": 0.0009557000594213605,
+    "warmup_sortmerge_transfer_s": 0.005498299957253039,
+    "warmup_sortmerge_compute_s": 0.0006639000494033098,
+    "warmup_duckdb_s": 0.009119700058363378,
+    "duckdb_times_s": [
+      0.9110918999649584,
+      1.0219940999522805,
+      0.9741658999118954,
+      0.9701414000010118,
+      1.0715329999802634
+    ],
+    "duckdb_mean_s": 0.9897852599620819,
+    "duckdb_std_s": 0.0539306831437889,
+    "duckdb_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hashjoin_transfer_times_s": [
+      0.5115725999930874,
+      0.371633299975656,
+      0.314485999988392,
+      0.3261290000518784,
+      0.35466780001297593
+    ],
+    "hashjoin_transfer_mean_s": 0.37569774000439793,
+    "hashjoin_compute_times_s": [
+      0.03923709993250668,
+      0.04077700001653284,
+      0.037887000013142824,
+      0.04053060000296682,
+      0.03978099999949336
+    ],
+    "hashjoin_compute_mean_s": 0.03964253999292851,
+    "hashjoin_compute_std_s": 0.0010335495695151056,
+    "hashjoin_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sortmerge_transfer_times_s": [
+      0.21706469997297972,
+      0.2898697000928223,
+      0.303499500034377,
+      0.20240870001725852,
+      0.23542909999378026
+    ],
+    "sortmerge_transfer_mean_s": 0.24965434002224357,
+    "sortmerge_compute_times_s": [
+      0.038497400004416704,
+      0.03979999991133809,
+      0.03919619997031987,
+      0.03929670003708452,
+      0.039402700029313564
+    ],
+    "sortmerge_compute_mean_s": 0.039238599990494546,
+    "sortmerge_compute_std_s": 0.0004234736096499769,
+    "sortmerge_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "speedup_hashjoin_transfer_x": 2.6345254564227494,
+    "speedup_hashjoin_compute_x": 24.967755853652193,
+    "speedup_sortmerge_transfer_x": 3.964622685405327,
+    "speedup_sortmerge_compute_x": 25.224785293100542,
+    "correctness_sparse_check": {
+      "n_check": 50000,
+      "n_unmatched_oracle": 44933,
+      "n_matched_oracle": 5067,
+      "hashjoin_value_mismatches": 0,
+      "hashjoin_matched_flag_mismatches": 0,
+      "sortmerge_value_mismatches": 0,
+      "sortmerge_matched_flag_mismatches": 0
+    },
+    "wall_clock_subprocess_s": 61.07689929008484,
+    "clock_before": "1455 MHz, 6000 MHz, 62, 26.29 W, 373 MiB",
+    "clock_after": "1890 MHz, 6000 MHz, 63, 36.81 W, 375 MiB"
+  },
+  {
+    "label": "P08-v2-noOrderBy",
+    "n_rows": 100000000,
+    "reps": 5,
+    "key_space": 500000,
+    "dim_size": 50000,
+    "warmup_hashjoin_transfer_s": 0.14254660008009523,
+    "warmup_hashjoin_compute_s": 0.0007816000143066049,
+    "warmup_sortmerge_transfer_s": 0.00451729993801564,
+    "warmup_sortmerge_compute_s": 0.0003584000514820218,
+    "warmup_duckdb_s": 0.008913099998608232,
+    "duckdb_times_s": [
+      1.8116596000036225,
+      1.8383126999251544,
+      1.9962306999368593,
+      1.9401625000173226,
+      1.9633000999456272
+    ],
+    "duckdb_mean_s": 1.9099331199657172,
+    "duckdb_std_s": 0.07210588266137936,
+    "duckdb_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hashjoin_transfer_times_s": [
+      0.7718752000946552,
+      0.5529404999688268,
+      0.7119605999905616,
+      0.699273300007917,
+      0.6891489999834448
+    ],
+    "hashjoin_transfer_mean_s": 0.6850397200090811,
+    "hashjoin_compute_times_s": [
+      0.06749839999247342,
+      0.06966020003892481,
+      0.06818180007394403,
+      0.0683151000412181,
+      0.07101740001235157
+    ],
+    "hashjoin_compute_mean_s": 0.06893458003178239,
+    "hashjoin_compute_std_s": 0.0012552059349099443,
+    "hashjoin_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sortmerge_transfer_times_s": [
+      0.41455800004769117,
+      0.5260904999449849,
+      0.43497559998650104,
+      0.4736966999480501,
+      0.42775869998149574
+    ],
+    "sortmerge_transfer_mean_s": 0.4554158999817446,
+    "sortmerge_compute_times_s": [
+      0.42109719989821315,
+      0.2710062999976799,
+      0.20436019997578114,
+      0.21995609998703003,
+      0.22523580002598464
+    ],
+    "sortmerge_compute_mean_s": 0.26833111997693776,
+    "sortmerge_compute_std_s": 0.0795415105830286,
+    "sortmerge_oracle_mismatches": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "speedup_hashjoin_transfer_x": 2.7880618658731184,
+    "speedup_hashjoin_compute_x": 27.706459067207483,
+    "speedup_sortmerge_transfer_x": 4.193821779262159,
+    "speedup_sortmerge_compute_x": 7.117821891586299,
+    "correctness_sparse_check": {
+      "n_check": 50000,
+      "n_unmatched_oracle": 44933,
+      "n_matched_oracle": 5067,
+      "hashjoin_value_mismatches": 0,
+      "hashjoin_matched_flag_mismatches": 0,
+      "sortmerge_value_mismatches": 0,
+      "sortmerge_matched_flag_mismatches": 0
+    },
+    "wall_clock_subprocess_s": 121.85920095443726,
+    "clock_before": "1455 MHz, 6000 MHz, 60, 25.62 W, 654 MiB",
+    "clock_after": "1890 MHz, 6000 MHz, 63, 36.41 W, 363 MiB"
+  }
+]

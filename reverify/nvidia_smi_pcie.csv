@@ -1,0 +1,2 @@
+name, driver_version, pcie.link.gen.max, pcie.link.gen.gpumax, pcie.link.width.max, memory.total [MiB], clocks.max.sm [MHz], clocks.max.memory [MHz]
+NVIDIA GeForce GTX 1660 Ti, 591.86, 3, 3, 16, 6144 MiB, 2100 MHz, 6001 MHz

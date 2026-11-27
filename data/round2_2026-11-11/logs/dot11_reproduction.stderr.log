@@ -1,0 +1,11 @@
+Randomized execution order: [9, 7, 1, 3, 8, 6, 5, 2, 0, 4]
+[JOIN-DOT11-REPRO] n_rows=100,000,000 done in 94.8s sm_c=0.28020s hj_c=0.13736s duckdb=6.9279s spd_t(sortmerge)=15.39x spd_c(sortmerge)=24.72x
+[JOIN-DOT11-REPRO] n_rows=20,000,000 done in 17.6s sm_c=0.03763s hj_c=0.03275s duckdb=0.8280s spd_t(sortmerge)=7.96x spd_c(sortmerge)=22.00x
+[GROUPBY-DOT11-REPRO] n_rows=5,000,000 n_groups=50,000 done in 3.4s gpu_c=0.00171s duckdb=0.1091s spd_t=7.87x spd_c=63.70x maxdiff=8.527e-14
+[GROUPBY-DOT11-REPRO] n_rows=50,000,000 n_groups=50,000 done in 8.8s gpu_c=0.00938s duckdb=0.8149s spd_t=5.77x spd_c=86.83x maxdiff=2.046e-12
+[JOIN-DOT11-REPRO] n_rows=50,000,000 done in 44.1s sm_c=0.03839s hj_c=0.03934s duckdb=2.4940s spd_t(sortmerge)=13.03x spd_c(sortmerge)=64.96x
+[JOIN-DOT11-REPRO] n_rows=5,000,000 done in 5.3s sm_c=0.00517s hj_c=0.00529s duckdb=0.1920s spd_t(sortmerge)=9.05x spd_c(sortmerge)=37.14x
+[JOIN-DOT11-REPRO] n_rows=1,000,000 done in 2.6s sm_c=0.00152s hj_c=0.00200s duckdb=0.0473s spd_t(sortmerge)=9.26x spd_c(sortmerge)=31.07x
+[GROUPBY-DOT11-REPRO] n_rows=20,000,000 n_groups=50,000 done in 4.8s gpu_c=0.00484s duckdb=0.3402s spd_t=6.32x spd_c=70.26x maxdiff=5.400e-13
+[GROUPBY-DOT11-REPRO] n_rows=1,000,000 n_groups=50,000 done in 2.6s gpu_c=0.00048s duckdb=0.0352s spd_t=9.37x spd_c=73.33x maxdiff=1.421e-14
+[GROUPBY-DOT11-REPRO] n_rows=100,000,000 n_groups=50,000 done in 15.6s gpu_c=0.01668s duckdb=1.6249s spd_t=5.80x spd_c=97.40x maxdiff=5.457e-12

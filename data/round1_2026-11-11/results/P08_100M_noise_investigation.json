@@ -1,0 +1,267 @@
+{
+  "n_reps": 15,
+  "elapsed_s_list": [
+    0.08670950005762279,
+    0.08660700009204447,
+    0.08658569992985576,
+    0.0870242000091821,
+    0.08758970000781119,
+    0.08698230003938079,
+    0.08604229998309165,
+    0.08760810003150254,
+    0.0871675000526011,
+    0.0876200000056997,
+    0.08687160001136363,
+    0.08714540000073612,
+    0.0869693000568077,
+    0.08585100003983825,
+    0.08802320004906505
+  ],
+  "mean_s": 0.08698645335777352,
+  "std_s": 0.0005692987935978409,
+  "min_s": 0.08585100003983825,
+  "max_s": 0.08802320004906505,
+  "median_s": 0.08698230003938079,
+  "records": [
+    {
+      "rep": 0,
+      "elapsed_s": 0.08670950005762279,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 54,
+        "power_w": 36.12
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 54,
+        "power_w": 42.2
+      }
+    },
+    {
+      "rep": 1,
+      "elapsed_s": 0.08660700009204447,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 54,
+        "power_w": 27.89
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 54,
+        "power_w": 39.57
+      }
+    },
+    {
+      "rep": 2,
+      "elapsed_s": 0.08658569992985576,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 54,
+        "power_w": 30.64
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 45.01
+      }
+    },
+    {
+      "rep": 3,
+      "elapsed_s": 0.0870242000091821,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 45.01
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 45.55
+      }
+    },
+    {
+      "rep": 4,
+      "elapsed_s": 0.08758970000781119,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 45.55
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 45.54
+      }
+    },
+    {
+      "rep": 5,
+      "elapsed_s": 0.08698230003938079,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 45.54
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 45.53
+      }
+    },
+    {
+      "rep": 6,
+      "elapsed_s": 0.08604229998309165,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 45.53
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 45.46
+      }
+    },
+    {
+      "rep": 7,
+      "elapsed_s": 0.08760810003150254,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 45.46
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 41.66
+      }
+    },
+    {
+      "rep": 8,
+      "elapsed_s": 0.0871675000526011,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 41.66
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 32.55
+      }
+    },
+    {
+      "rep": 9,
+      "elapsed_s": 0.0876200000056997,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 37.77
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 34.65
+      }
+    },
+    {
+      "rep": 10,
+      "elapsed_s": 0.08687160001136363,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 35.78
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 56,
+        "power_w": 33.54
+      }
+    },
+    {
+      "rep": 11,
+      "elapsed_s": 0.08714540000073612,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 56,
+        "power_w": 36.73
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 56,
+        "power_w": 33.49
+      }
+    },
+    {
+      "rep": 12,
+      "elapsed_s": 0.0869693000568077,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 56,
+        "power_w": 36.8
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 56,
+        "power_w": 34.74
+      }
+    },
+    {
+      "rep": 13,
+      "elapsed_s": 0.08585100003983825,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 35.54
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 33.18
+      }
+    },
+    {
+      "rep": 14,
+      "elapsed_s": 0.08802320004906505,
+      "clock_before": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 37.01
+      },
+      "clock_after": {
+        "sm_mhz": 1455,
+        "mem_mhz": 6000,
+        "temp_c": 55,
+        "power_w": 37.26
+      }
+    }
+  ]
+}

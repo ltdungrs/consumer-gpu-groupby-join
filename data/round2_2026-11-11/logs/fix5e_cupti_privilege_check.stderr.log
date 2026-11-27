@@ -1,0 +1,6 @@
+cuInit: result code = 0
+cuDeviceGet: result code = 0
+cuCtxCreate_v2: result code = 0
+cuptiDeviceGetNumEventDomains: result code = 38
+num_domains = 0
+RESULT: no event domains enumerable -- cannot complete the enable-level check (legacy CUPTI Events API may be unsupported on this Turing GPU/CUPTI version combination; NVIDIA deprecated it in favor of the Profiler Target API for Volta+). Not a privilege-restriction signal by itself.

@@ -1,0 +1,8 @@
+Randomized execution order: [0, 3, 1, 5, 4, 2]
+[multikey] n_rows=1,000,000 done in 2.3s gpu_c=0.00046s duckdb=0.0397s spd_c=85.43x maxdiff=1.421e-14
+[skew] n_rows=1,000,000 done in 2.1s gpu_c=0.00112s duckdb=0.0137s spd_c=12.24x maxdiff=3.711e-10
+[multikey] n_rows=20,000,000 done in 5.3s gpu_c=0.00505s duckdb=0.4112s spd_c=81.49x maxdiff=5.116e-13
+[skew] n_rows=100,000,000 done in 14.7s gpu_c=0.08478s duckdb=0.4444s spd_c=5.24x maxdiff=6.799e-07
+[skew] n_rows=20,000,000 done in 4.7s gpu_c=0.01695s duckdb=0.1052s spd_c=6.21x maxdiff=1.194e-07
+[multikey] n_rows=100,000,000 done in 18.5s gpu_c=0.02183s duckdb=1.9399s spd_c=88.87x maxdiff=5.798e-12
+EXIT=0 DURATION=48s

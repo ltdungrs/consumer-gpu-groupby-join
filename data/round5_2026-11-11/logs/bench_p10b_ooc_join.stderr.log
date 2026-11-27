@@ -1,0 +1,13 @@
+NVRTC compile log: ''
+Hash table built once (dimension table, GPU-resident for the whole run).
+Sparse-key correctness check: {'n_check': 50000, 'n_unmatched_oracle': 44933, 'n_matched_oracle': 5067, 'mismatches': 0}
+Warm-up probe launch done (untimed).
+Generating 900,000,000 fact keys (7.20 GB in host RAM)...
+  generation took 10.7s
+DuckDB JOIN time (full 900,000,000-row fact table): row_level=7.16s (fair comparison) aggregate_only=5.99s (NOT fair, secondary reference)
+[naive_sequential] rep=0 elapsed=7.7568s throughput=1.160e+08 rows/s mismatches=0
+[naive_sequential] rep=1 elapsed=7.9984s throughput=1.125e+08 rows/s mismatches=0
+[naive_sequential] rep=2 elapsed=8.1085s throughput=1.110e+08 rows/s mismatches=0
+[overlapped] rep=0 elapsed=6.0916s throughput=1.477e+08 rows/s mismatches=0
+[overlapped] rep=1 elapsed=6.2784s throughput=1.433e+08 rows/s mismatches=0
+[overlapped] rep=2 elapsed=6.1282s throughput=1.469e+08 rows/s mismatches=0

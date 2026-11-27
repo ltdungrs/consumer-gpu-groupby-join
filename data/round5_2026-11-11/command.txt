@@ -1,0 +1,67 @@
+feature_044 round 5 (2026-11-11) -- P10b [OOC-JOIN], extending P10a's "not through
+CuPy" infrastructure (research-producer APPROVED round 4; this is the final remaining
+free/local item besides P09, which costs money and is being handled separately).
+Same machine (Lenovo Legion Y545, GTX 1660Ti, 6144 MiB VRAM). No paid resource started.
+No system-wide/admin install. No new pip installs this round (reused the same
+nvidia-cuda-nvrtc-cu12/nvidia-cuda-nvcc-cu12 wheels and the pre-existing VS2019 Build
+Tools cl.exe from earlier rounds).
+
+Working directory for all commands below:
+D:\CODE\odoo-ltdungrs\specs_learning\experiment_data\feature_044_gpu_analytical_operators\round5_2026-11-11
+
+GPU state confirmed idle before starting (675 MiB used, 5292 MiB free, no python
+compute-app via nvidia-smi --query-compute-apps). Host RAM: 21.4 GB available.
+
+--- Step 1: reuse round4's cuda_driver.py / nvrtc_compile.py as-is (no changes needed,
+    the toolchain feasibility was already established in round 4) ---
+Copied D:\...\round4_2026-11-11\code\{cuda_driver.py,nvrtc_compile.py} into this
+round's code/ directory unchanged.
+
+--- Step 2: smoke test at small scale (20M rows, 4 chunks) ---
+Temporarily edited bench_p10b_ooc_join.py's N_TOTAL/CHUNK_ROWS to small values, ran
+directly from code/ (python bench_p10b_ooc_join.py, stdout to terminal): sparse-key
+correctness check 0 mismatches (44,933/50,000 correctly unmatched, matching P08b's
+established count exactly); throughput-run 0 mismatches across all reps; overlap
+variant 1.11x faster than naive_sequential. Restored constants to the real
+out-of-core values (900,000,000 rows / 20,000,000-row chunks) before the authoritative
+run.
+
+--- Step 3: full-scale run, FIRST attempt (crashed) ---
+python code/bench_p10b_ooc_join.py > results/bench_p10b_ooc_join.json 2> logs/bench_p10b_ooc_join.stderr.log
+Exit code 1: numpy ArrayMemoryError inside duckdb_join_time's original row-level
+.fetchnumpy() call (needed ~6.7GB on top of the already-resident 7.2GB fact_keys
+array). See MANIFEST.md "What was tried and discarded" for the fix (switched to a
+DuckDB-internal CREATE TEMP TABLE materialization, which does not pull the result into
+Python).
+
+--- Step 3b: full-scale run, SECOND attempt (completed, later superseded) ---
+Same command as above, after fixing the OOM by switching to an aggregate-only
+(count+sum) DuckDB query as the ONLY comparison point. Exit code 0. Result: GPU
+overlapped (6.228s mean) vs DuckDB aggregate-only (5.887s) = 0.945x -- realized this
+comparison was not apples-to-apples (the GPU pipeline writes+transfers a full per-row
+result; the DuckDB query here only materializes one aggregate row) and added a fair
+row-level DuckDB comparison instead (step 3c) rather than publish a misleading
+"GPU loses to DuckDB" number built on an unequal task.
+
+--- Step 3c: full-scale run, THIRD and FINAL (authoritative) attempt ---
+Same command as above, after adding the fair row-level DuckDB comparison
+(CREATE TEMP TABLE result AS SELECT ... materializing the FULL per-row join result
+inside DuckDB's own storage) alongside the cheaper aggregate-only one, both reported
+and clearly labeled in the output JSON. GPU/RAM confirmed idle+available again before
+this run (643 MiB VRAM used, 27.5 GB RAM available). Exit code 0.
+  Sparse-key correctness check: 44,933/50,000 correctly unmatched, 0 mismatches.
+  naive_sequential: 7.7568s / 7.9984s / 8.1085s -> mean 7.9545s, std 0.1469s
+  overlapped:       6.0916s / 6.2784s / 6.1282s -> mean 6.1661s, std 0.0808s
+  overlap_speedup_x = 1.290
+  DuckDB row-level JOIN (fair, full per-row materialization): 7.161s
+    -> speedup_vs_duckdb_rowlevel_overlapped_x = 1.161 (GPU wins, fair comparison)
+  DuckDB aggregate-only JOIN (NOT fair, secondary reference): 5.994s
+    -> speedup_vs_duckdb_aggregate_only_overlapped_x_NOT_FAIR = 0.972
+  mismatches: 0 across all 6 (3+3) reps of both variants.
+
+GPU state confirmed idle after (nvidia-smi: 382 MiB used, no python compute-app) --
+no leftover device/pinned-host allocations.
+
+Seeds: numpy.random.default_rng(42) for the dimension table (same as P08/P03b/P10a
+convention), seed=43 for the matching fact-key sample (same as join_point_worker.py),
+seed=44 for the sparse-key correctness check (same as P08b).
