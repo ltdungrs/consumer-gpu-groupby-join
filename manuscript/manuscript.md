@@ -63,7 +63,7 @@ Correctness is checked in every repetition. Aggregation results are compared wit
 
 ## Use of AI tools
 
-A large language model assistant (Claude, Anthropic) was used to help write benchmark and analysis scripts and to draft and check the manuscript text against the generated outputs. The authors reviewed the code and text, and every number in the paper is produced by the released scripts from the released run outputs.
+A large language model assistant (Claude, Anthropic) was used to help write benchmark and analysis scripts and to draft and check the manuscript text against the generated outputs. The author reviewed the code and text, and every number in the paper is produced by the released scripts from the released run outputs.
 
 # Results {#sec:results}
 
@@ -173,7 +173,7 @@ This research received no external funding.
 
 ## Competing interests
 
-All authors declare that they have no conflicts of interest.
+The author declares no conflicts of interest.
 
 ## Ethics approval and consent to participate
 
@@ -189,4 +189,4 @@ Source code is available at {{repo_url}} (commit {{repo_commit}}) under the MIT 
 
 ## Author contributions
 
-All authors contributed equally to all stages of this work, including conceptualization, methodology, software, formal analysis, investigation, data curation, visualization, writing -- original draft, and writing -- review & editing. All authors read and approved the final manuscript.
+Dung Le Trung is the sole author and carried out all stages of this work: conceptualization, methodology, software, formal analysis, investigation, data curation, visualization, writing -- original draft, and writing -- review & editing.

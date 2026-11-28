@@ -4,7 +4,7 @@ The run outputs in `data/` and `reverify/`, and the generated numbers, tables an
 `manuscript/tables/` and `manuscript/figures/`, are licensed under the Creative Commons Attribution 4.0 International
 licence (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
 
-Copyright (c) 2026 Dung Le Trung, Dat Lam Quoc, Truong Nguyen Xuan, Quang Le Nhut Thanh, Trung Lam Van, Loi Truong Nguyen Thang.
+Copyright (c) 2026 Dung Le Trung.
 
 The source code (all `.py`, `.cu` and `.ps1` files) is licensed under the MIT licence in `LICENSE`.
 No TPC-H data are included; they are regenerated locally with DuckDB's `tpch` extension.
