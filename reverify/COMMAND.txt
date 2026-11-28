@@ -1,0 +1,12 @@
+Re-verification of two headline points (2026-11-28, same laptop, Python process at BELOW_NORMAL priority).
+
+The two JSON files in this folder were written by the round-2 worker scripts, copied byte-identical into code/
+(the same files as data/round2_2026-11-11/code/). No separate command log was kept on that day; the invocations
+below follow the usage line of each worker and reproduce the "label", "n_rows", "n_groups" and "reps" fields
+recorded in the JSON files.
+
+cd code
+python groupby_point_worker.py 20000000 50000 5 REVERIFY-GB-20M-50k > ../groupby_20M_50k.json 2> ../groupby_20M_50k.json.stderr.log
+python join_point_worker.py 50000000 5 REVERIFY-JOIN-50M > ../join_50M.json 2> ../join_50M.json.stderr.log
+
+The manuscript uses these files through manuscript/scripts/derive_numbers.py (tokens rv_gb_* and rv_jn_*).

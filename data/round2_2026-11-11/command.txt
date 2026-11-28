@@ -8,7 +8,7 @@ install. ONE local pip wheel installed this round: nvidia-cuda-cupti-cu12==12.9.
 Compute itself, no admin-gated installer involved).
 
 Working directory for all commands below:
-D:\CODE\odoo-ltdungrs\specs_learning\experiment_data\feature_044_gpu_analytical_operators\round2_2026-11-11
+<repo>/data\round2_2026-11-11
 
 --- Fix 1 (P07a transcription error) ---
 No new run -- recomputed directly from round 1's results/P07_groupby_cardinality.json

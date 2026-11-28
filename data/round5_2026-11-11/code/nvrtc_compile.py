@@ -10,7 +10,7 @@ install).
 import ctypes
 import os
 
-_NVRTC_DIR = r"C:\Users\ltdun\AppData\Local\Programs\Python\Python311\Lib\site-packages\nvidia\cuda_nvrtc\bin"
+_NVRTC_DIR = __import__("sysconfig").get_paths()["purelib"] + r"\nvidia\cuda_nvrtc\bin"
 # nvrtc64_120_0.dll dynamically loads nvrtc-builtins64_129.dll from the same folder at
 # COMPILE time (not at DLL-load time) -- Windows' default search does not always find
 # it via os.add_dll_directory alone for this delay-load pattern, so PATH is also

@@ -4,7 +4,7 @@ feature_044 round 3 (2026-11-11) -- fixes 1-4 from research-producer's round-2 r
 No system-wide/admin install. No new pip installs this round.
 
 Working directory for the command below:
-D:\CODE\odoo-ltdungrs\specs_learning\experiment_data\feature_044_gpu_analytical_operators\round3_2026-11-11
+<repo>/data\round3_2026-11-11
 
 GPU state confirmed idle before starting (466 MiB used, no python compute-app via
 nvidia-smi --query-compute-apps).

@@ -11,7 +11,7 @@ Same machine (Lenovo Legion Y545, GTX 1660Ti). No paid resource started. No
 system-wide/admin install. No new pip installs. feature_042 not touched.
 
 Working directory for all commands below:
-D:\CODE\odoo-ltdungrs\specs_learning\experiment_data\feature_044_gpu_analytical_operators\round6_2026-11-11
+<repo>/data\round6_2026-11-11
 
 GPU state confirmed idle before starting (395 MiB used, 5572 MiB free, no python
 compute-app). Host RAM: 27.2 GB available.

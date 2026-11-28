@@ -31,7 +31,7 @@ for exe in ["nvcc", "cl"]:
 print("\n=== Step 2: nvcc.exe anywhere in the pip-installed nvidia-cuda-nvcc-cu12 wheel? ===", file=sys.stderr)
 import glob
 hits = glob.glob(
-    r"C:\Users\ltdun\AppData\Local\Programs\Python\Python311\Lib\site-packages\nvidia\**\nvcc*",
+    __import__("sysconfig").get_paths()["purelib"] + r"\nvidia\**\nvcc*",
     recursive=True,
 )
 print(f"nvcc* files found: {hits}", file=sys.stderr)
@@ -49,7 +49,7 @@ print("This is a PRE-EXISTING install (Visual Studio 2019 Build Tools), not some
 
 print("\n=== Step 4: NVRTC via ctypes directly (bypassing CuPy's RawKernel wrapper) ===", file=sys.stderr)
 import os
-_NVRTC_DIR = r"C:\Users\ltdun\AppData\Local\Programs\Python\Python311\Lib\site-packages\nvidia\cuda_nvrtc\bin"
+_NVRTC_DIR = __import__("sysconfig").get_paths()["purelib"] + r"\nvidia\cuda_nvrtc\bin"
 # nvrtc64_120_0.dll depends on nvrtc-builtins64_129.dll in the SAME directory; Windows'
 # default DLL search does not always include a DLL's own folder when loaded by absolute
 # path via ctypes -- add it explicitly (os.add_dll_directory, Python 3.8+, read-only

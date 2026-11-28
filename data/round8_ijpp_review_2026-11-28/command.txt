@@ -1,0 +1,30 @@
+feature_044 round 8 (2026-11-28) -- IJPP external-review fixes. Same laptop (GTX 1660 Ti, 6144 MiB, PCIe 3.0 x16),
+same Python 3.11.9 / CuPy 14.2.0 / NumPy 2.2.6 / DuckDB 2.0.0 as rounds 1-6. No paid resource, no install.
+
+Two re-runs, executed by code/run_round8.py under the shared GPU lock of the research pipeline
+(acquired 2026-11-28 09:02:04+0700, released 09:08:30+0700; the lock helper is internal and not part of the release):
+
+1. F10: out-of-core GROUP BY+SUM with the DuckDB baseline repeated.
+   code/bench_p10_ooc_groupby.py = round4 script with ONE change: duckdb_oracle() does one untimed warm-up and then
+   DUCKDB_REPS=3 timed runs (round 4 timed a single run, which was also the correctness oracle). GPU side, data
+   (default_rng(42), 440M rows, 22 chunks of 20M) and kernel are unchanged; cuda_driver.py / nvrtc_compile.py are
+   byte-identical copies of round 4.
+   python bench_p10_ooc_groupby.py > ../results/bench_p10_ooc_groupby.json 2> ../logs/bench_p10_ooc_groupby.stderr.log
+
+2. Fused TPC-H Q1, kernel-only time corrected.
+   code/bench_tpch_q1_fused.py = round2 script with ONE change: the round-2 "compute-only" pass called one_pass() again,
+   which re-uploaded all six input columns, so its compute time still contained the host-to-device copies (this is why
+   round 2 reported 0.94x end-to-end and 0.94x kernel-only at SF 1). The inputs are now uploaded before the timer, and
+   only output zeroing + kernel + synchronisation are timed. End-to-end timing and DuckDB query are unchanged.
+   code/bench_tpch_q1.py is a byte-identical copy of round 2 (imported for load_lineitem / duckdb_q1).
+   python bench_tpch_q1_fused.py 1 5  > ../results/P11c_tpch_q1_fused_v2_sf1.json  2> ../logs/P11c_tpch_q1_fused_v2_sf1.stderr.log
+   python bench_tpch_q1_fused.py 10 5 > ../results/P11c_tpch_q1_fused_v2_sf10.json 2> ../logs/P11c_tpch_q1_fused_v2_sf10.stderr.log
+
+All three exited 0, with no result mismatches.
+
+Background load (results/load_metadata.json, sampled every second by run_round8.py): the machine was NOT idle. A WSL
+virtual machine running unrelated CPU-bound research jobs used on average about 1.9-2.7 logical cores (peaks above 6)
+during the runs; total CPU utilisation, including the benchmark itself, averaged 73% (out-of-core run), 44% (SF 1) and
+58% (SF 10). Compared with round 4 (idle machine), the overlapped GPU pipeline was about 1.7x slower and DuckDB about
+1.15x slower. The manuscript reports these repeated numbers and states the load; round 4 remains in the release as the
+idle-machine reference.

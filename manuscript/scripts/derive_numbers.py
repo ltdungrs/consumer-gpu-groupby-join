@@ -1,6 +1,6 @@
 """Derive every number quoted in the manuscript from the committed run outputs.
 Data root: env P09_DATA, else ../../../experiment_data/feature_044_gpu_analytical_operators (repo layout),
-else ../../data (release layout). Re-verification outputs: env P09_REVERIFY, else ../../evidence/ijpp_reverify_2026-11-28
+else ../../data (release layout). Round 8 (2026-11-28) holds the review re-runs. Re-verification outputs: env P09_REVERIFY, else ../../evidence/ijpp_reverify_2026-11-28
 (repo) or ../../reverify (release). Writes generated/numbers.json (id -> printed string) and generated/raw.json."""
 import json, os, re, statistics as st
 
@@ -77,6 +77,8 @@ put("gb50_tp_max", max(r["throughput_compute_rows_per_s"] for r in gb), gtp)
 put("gb50_mad_max", max(r["max_abs_diff"] for r in gb), sci)
 put("gb50_reps", gb[0]["reps"], "d")
 gb100 = [r for r in gb if r["n_rows"] == 100_000_000][0]
+gb20 = [r for r in gb if r["n_rows"] == 20_000_000][0]
+put("gb50_20_co", gb20["speedup_compute_x"], x1); put("gb50_20_tr", gb20["speedup_transfer_x"], x1)
 put("gb50_100_duck", gb100["duckdb_mean_s"], ms); put("gb50_100_gputr", gb100["gpu_transfer_mean_s"], ms)
 put("gb50_100_gpuco", gb100["gpu_compute_mean_s"], ms)
 
@@ -113,7 +115,10 @@ put("sk_tr_min", min(skt), x1); put("sk_tr_max", max(skt), x1)
 # TPC-H Q1 (round 1 = five bincount calls; round 2 = fused kernel)
 for sf in (1, 10):
     u = L("round1_2026-11-11", "results", f"P11_tpch_q1_sf{sf}.json")
-    f = L("round2_2026-11-11", "results", f"P11c_tpch_q1_fused_sf{sf}.json")
+    f = L("round8_ijpp_review_2026-11-28", "results", f"P11c_tpch_q1_fused_v2_sf{sf}.json")
+    f0 = L("round2_2026-11-11", "results", f"P11c_tpch_q1_fused_sf{sf}.json")
+    put(f"q1_sf{sf}_fus0_tr", f0["speedup_transfer_x"], x2); put(f"q1_sf{sf}_fus0_co", f0["speedup_compute_x"], x2)
+    RAW[f"q1_sf{sf}_unf"] = u; RAW[f"q1_sf{sf}_fus"] = f
     put(f"q1_sf{sf}_rows", f["n_rows"], lambda v: f"{v:,}")
     put(f"q1_sf{sf}_unf_co", u["speedup_compute_x"], x2); put(f"q1_sf{sf}_unf_tr", u["speedup_transfer_x"], x2)
     put(f"q1_sf{sf}_fus_co", f["speedup_compute_x"], x2); put(f"q1_sf{sf}_fus_tr", f["speedup_transfer_x"], x2)
@@ -177,15 +182,26 @@ put("rv_jn_sco", rj["speedup_sortmerge_compute_x"], x1); put("rv_jn_sco_orig", j
 put("rv_jn_str", rj["speedup_sortmerge_transfer_x"], x1); put("rv_jn_str_orig", j50["speedup_sortmerge_transfer_x"], x1)
 put("rv_jn_mism", sum(rj["hashjoin_oracle_mismatches"]) + sum(rj["sortmerge_oracle_mismatches"]), "d")
 
-# Out-of-core GROUP BY (round 4) and hash JOIN (round 6 = n=3 on both sides)
-o = L("round4_2026-11-11", "results", "bench_p10_ooc_groupby.json")
+# Out-of-core GROUP BY (round 8 = n=3 on both sides; round 4 had a single DuckDB run) and hash JOIN (round 6 = n=3 on both sides)
+o4 = L("round4_2026-11-11", "results", "bench_p10_ooc_groupby.json")
+put("oog4_duck", o4["duckdb_oracle_time_s"], x2); put("oog4_vsduck", o4["speedup_vs_duckdb_overlapped_x"], x2)
+put("oog4_ov", o4["results"]["overlapped"]["mean_elapsed_s"], x2); put("oog4_nv", o4["results"]["naive_sequential"]["mean_elapsed_s"], x2)
+put("oog4_ovl", o4["overlap_speedup_x"], x2)
+o = L("round8_ijpp_review_2026-11-28", "results", "bench_p10_ooc_groupby.json")
 RAW["ooc_gb"] = o
+pr8 = [d / g for d, g in zip(o["duckdb_times_s"], o["results"]["overlapped"]["elapsed_s_list"])]
+put("oog_vsduck_pmean", st.mean(pr8), x2); put("oog_vsduck_psd", st.pstdev(pr8), x2)
+put("oog_duck_sd", o["duckdb_std_s"], ".3f"); put("oog_duck_n", len(o["duckdb_times_s"]), "d")
+ld = L("round8_ijpp_review_2026-11-28", "results", "load_metadata.json")["runs"]["bench_p10_ooc_groupby.json"]
+put("oog_bg_cpu", ld["cpu_total_pct"]["mean"], ".0f"); put("oog_bg_wsl", ld["cpu_wsl_vmmem_pct_of_one_core"]["mean"] / 100, x1)
+put("oog_ov_slow4", o["results"]["overlapped"]["mean_elapsed_s"] / o4["results"]["overlapped"]["mean_elapsed_s"], x1)
+put("oog_duck_slow4", o["duckdb_mean_s"] / o4["duckdb_oracle_time_s"], x2)
 put("oog_rows", o["n_total_rows"] / 1e6, "g"); put("oog_gb", o["total_dataset_gb"], "g"); put("oog_chunks", o["n_chunks"], "d")
 put("oog_chunk_rows", o["chunk_rows"] / 1e6, "g")
 for v in ("naive_sequential", "overlapped"):
     r = o["results"][v]; t = "nv" if v[0] == "n" else "ov"
     put(f"oog_{t}", r["mean_elapsed_s"], x2); put(f"oog_{t}_sd", r["std_elapsed_s"], ".3f"); put(f"oog_{t}_n", len(r["elapsed_s_list"]), "d")
-put("oog_ovl", o["overlap_speedup_x"], x2); put("oog_duck", o["duckdb_oracle_time_s"], x2); put("oog_vsduck", o["speedup_vs_duckdb_overlapped_x"], x2)
+put("oog_ovl", o["overlap_speedup_x"], x2); put("oog_duck", o["duckdb_mean_s"], x2); put("oog_vsduck", o["speedup_vs_duckdb_overlapped_x"], x2)
 put("oog_mad", o["results"]["overlapped"]["max_abs_diff"], sci)
 put("oog_tp", o["results"]["overlapped"]["throughput_rows_per_s"] / 1e6, ".0f")
 b = L("round6_2026-11-11", "results", "bench_p10b_ooc_join.json")

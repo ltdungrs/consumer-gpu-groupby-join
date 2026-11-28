@@ -8,7 +8,7 @@ rounds; a PRE-EXISTING Visual Studio 2019 Build Tools cl.exe install found on th
 machine, not installed for this task).
 
 Working directory for all commands below:
-D:\CODE\odoo-ltdungrs\specs_learning\experiment_data\feature_044_gpu_analytical_operators\round4_2026-11-11
+<repo>/data\round4_2026-11-11
 
 GPU state confirmed idle before starting (469 MiB used, 5498 MiB free, no python
 compute-app via nvidia-smi --query-compute-apps).

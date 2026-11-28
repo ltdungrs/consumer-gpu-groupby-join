@@ -20,7 +20,7 @@ import sys
 
 nvcuda = ctypes.WinDLL("nvcuda.dll")
 cupti = ctypes.WinDLL(
-    r"C:\Users\ltdun\AppData\Local\Programs\Python\Python311\Lib\site-packages\nvidia\cuda_cupti\bin\cupti64_2025.2.1.dll"
+    __import__("sysconfig").get_paths()["purelib"] + r"\nvidia\cuda_cupti\bin\cupti64_2025.2.1.dll"
 )
 
 CUcontext = ctypes.c_void_p

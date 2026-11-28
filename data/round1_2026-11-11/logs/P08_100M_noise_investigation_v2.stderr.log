@@ -1,4 +1,4 @@
-C:\Users\ltdun\AppData\Local\Programs\Python\Python311\Lib\site-packages\cupy\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
+%USERPROFILE%\AppData\Local\Programs\Python\Python311\Lib\site-packages\cupy\_environment.py:286: UserWarning: CUDA path could not be detected. Set CUDA_PATH environment variable if CuPy fails to load.
   warnings.warn(
 rep=0 elapsed=0.31236s clk_before_sleep=1455MHz clk_after_sleep=360MHz clk_after_kernel=855MHz
 rep=1 elapsed=0.29539s clk_before_sleep=855MHz clk_after_sleep=300MHz clk_after_kernel=855MHz

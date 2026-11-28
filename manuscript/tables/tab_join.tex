@@ -1,12 +1,12 @@
 \begin{tabular}{rrrrrrrr}
 \toprule
- & & \multicolumn{2}{c}{GPU kernel time (sd)} & \multicolumn{2}{c}{Speedup e2e} & \multicolumn{2}{c}{Speedup kernel} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
-Rows (M) & DuckDB & Hash & SM & Hash & SM & Hash & SM \\
+ & DuckDB (sd) & \multicolumn{2}{c}{GPU kernel time (sd)} & \multicolumn{2}{c}{Speedup e2e} & \multicolumn{2}{c}{Speedup kernel} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Rows (M) & ms & Hash & SM & Hash & SM & Hash & SM \\
 \midrule
-1 & 25.35 & 2.19 (0.18) & 1.82 (0.21) & 3.6 & 4.6 & 11.6 & 14.0 \\
-5 & 106.66 & 5.62 (0.09) & 5.41 (0.18) & 3.8 & 3.9 & 19.0 & 19.7 \\
-20 & 387.46 & 69.58 (27.74) & 18.22 (0.59) & 1.9 & 3.8 & 5.6 & 21.3 \\
-50 & 989.79 & 39.64 (1.03) & 39.24 (0.42) & 2.6 & 4.0 & 25.0 & 25.2 \\
-100 & 1909.93 & 68.93 (1.26) & 268.33 (79.54) & 2.8 & 4.2 & 27.7 & 7.1 \\
+1 & 25.35 (1.49) & 2.19 (0.18) & 1.82 (0.21) & 3.6 & 4.6 & 11.6 & 14.0 \\
+5 & 106.66 (3.15) & 5.62 (0.09) & 5.41 (0.18) & 3.8 & 3.9 & 19.0 & 19.7 \\
+20 & 387.46 (16.15) & 69.58 (27.74) & 18.22 (0.59) & 1.9 & 3.8 & 5.6 & 21.3 \\
+50 & 989.79 (53.93) & 39.64 (1.03) & 39.24 (0.42) & 2.6 & 4.0 & 25.0 & 25.2 \\
+100 & 1909.93 (72.11) & 68.93 (1.26) & 268.33 (79.54) & 2.8 & 4.2 & 27.7 & 7.1 \\
 \bottomrule
 \end{tabular}

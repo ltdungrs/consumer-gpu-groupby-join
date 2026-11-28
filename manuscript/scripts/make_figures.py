@@ -70,7 +70,7 @@ fig.savefig(os.path.join(OUT, "fig_join_scale.pdf")); fig.savefig(os.path.join(O
 # Fig 4: out-of-core, two operators, one shared axis in seconds (bars anchored at zero)
 og, oj = R["ooc_gb"], R["ooc_jn"]
 groups = ["GROUP BY+SUM\n(440M rows, 7.04 GB)", "hash JOIN\n(900M keys, 7.2 GB)"]
-vals = {"duck": [og["duckdb_oracle_time_s"], oj["duckdb_row_level_join_time_s_mean"]],
+vals = {"duck": [og["duckdb_mean_s"], oj["duckdb_row_level_join_time_s_mean"]],
         "alt": [og["results"]["naive_sequential"]["mean_elapsed_s"], oj["results"]["naive_sequential"]["mean_elapsed_s"]],
         "co": [og["results"]["overlapped"]["mean_elapsed_s"], oj["results"]["overlapped"]["mean_elapsed_s"]]}
 labels = {"duck": "DuckDB", "alt": "GPU, one stream", "co": "GPU, double-buffered (2 streams)"}
@@ -82,6 +82,6 @@ for i, k in enumerate(["duck", "alt", "co"]):
         ax.text(b.get_x() + b.get_width() / 2, v + 0.08, f"{v:.2f}", ha="center", va="bottom", fontsize=7, color=TXT)
 ax.set_xticks(range(2)); ax.set_xticklabels(groups); ax.set_ylabel("time (s)")
 ax.grid(True, axis="y", color=GRID, linewidth=0.5); ax.set_axisbelow(True); ax.legend(loc="upper left", fontsize=7.5)
-ax.set_ylim(0, max(max(v) for v in vals.values()) * 1.25)
+ax.set_ylim(0, max(max(v) for v in vals.values()) * 1.6)
 save(fig, "fig_ooc")
 print("figures written:", sorted(os.listdir(OUT)))

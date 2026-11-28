@@ -1,0 +1,2 @@
+n 170 regen==shipped True regen==manuscript_build True True
+sha256sum -c: 123/123 OK at f11309a; manuscript.md identical to manuscript_ijpp/manuscript.md

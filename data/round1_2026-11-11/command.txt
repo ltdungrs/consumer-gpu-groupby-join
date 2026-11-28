@@ -6,7 +6,7 @@ Python 3.11.9 native Windows (no Docker/WSL2), CuPy 14.2.0, DuckDB 2.0.0, NumPy 
 No paid resource started. No system-wide/admin install performed.
 
 Working directory for all commands below:
-D:\CODE\odoo-ltdungrs\specs_learning\experiment_data\feature_044_gpu_analytical_operators\round1_2026-11-11
+<repo>/data\round1_2026-11-11
 
 --- 0. Environment inventory ---
 python code/env_inventory.py > logs/env_inventory.json 2> logs/env_inventory.stderr.log

@@ -1,0 +1,109 @@
+{
+ "files": {
+  "data/round1_2026-11-11/command.txt": {
+   "sha256_original": "b17706601cb5bdaa504f3aa91b0c2027e5d24df4889884c6e9d9b63768d2688b",
+   "sha256_scrubbed": "d6151a5a78a1d28cef637d16b307337ff9c40b12b486bde26a8b77994eff00eb"
+  },
+  "data/round1_2026-11-11/logs/P08_100M_noise_investigation.stderr.log": {
+   "sha256_original": "15f7673bc3aa673496cbcadb7ba4bcc899d9c9db81fa7f073f133a74c587a8cd",
+   "sha256_scrubbed": "258765ece8b2d64756dec5d39124d4f6248468102ec63c146b6a897e167dbe76"
+  },
+  "data/round1_2026-11-11/logs/P08_100M_noise_investigation_v2.stderr.log": {
+   "sha256_original": "8fdacbf858fbd77e5e81b020cf840f64ece179782ae6def628d8b2ecb00d79b5",
+   "sha256_scrubbed": "9306dfd2aceca206371d6d3728cc81468be1517f5af9f899df557a175288951d"
+  },
+  "data/round1_2026-11-11/logs/P11_tpch_q1_sf1.stderr.log": {
+   "sha256_original": "014ee36c0a34e59058998532dc58043c3c940d12ad8fb647135e20daee64ccbf",
+   "sha256_scrubbed": "6586b2e6a708423040f35da15edae3ff6fc704341266607a1088044a26860297"
+  },
+  "data/round1_2026-11-11/logs/P11_tpch_q1_sf10.stderr.log": {
+   "sha256_original": "13e8b677424177f0eb3e7cea6f5ec7825c969e4112d928fa4c6de1772c91b9c5",
+   "sha256_scrubbed": "7f3aa7c72f4bd995abcee098d422f20c4a79e54a688a85336fba9a91cec6528c"
+  },
+  "data/round1_2026-11-11/logs/P12_profiling_proxy.stderr.log": {
+   "sha256_original": "15d02a52e2d6a4b353756a3150c829815b41a765e928c4871246a371088adaac",
+   "sha256_scrubbed": "2703c92ec6a5e15f189a4e766f8712ca2c22db717029219e892cb275676aafc5"
+  },
+  "data/round1_2026-11-11/logs/env_inventory.stderr.log": {
+   "sha256_original": "39ac6f17b2d02a2b268472370b04aed79ca6959ae02dd09ac2b400da70395e7f",
+   "sha256_scrubbed": "9aa92e70ce5c94b49673bea81f07778cf4523d67b69fde334a1f680dc6001ccc"
+  },
+  "data/round2_2026-11-11/code/cupti_privilege_check.py": {
+   "sha256_original": "581a2624647674416a7184e257443d0e5e56aba6cff314895e8911b7e682d73f",
+   "sha256_scrubbed": "0300e8e79f94f6f04e49673cd9dbaf7a9ff4160b4712c490bb7f3d93a2832cc4"
+  },
+  "data/round2_2026-11-11/command.txt": {
+   "sha256_original": "d4732ee5b8cec429598120f08ea271a095ebf535de91b44c82f53900f112665d",
+   "sha256_scrubbed": "4a2530fdfcaea613b2d860bef96d83b63c9bade68c1769100207847ba53ff000"
+  },
+  "data/round2_2026-11-11/logs/P11c_tpch_q1_fused_sf1.stderr.log": {
+   "sha256_original": "da32a15273bd07e6917d5c3d691691060e379cdbf6f8364c5d259f58f2c644f5",
+   "sha256_scrubbed": "104e343aef827d5bb01b55fcc88b01ce2d8ab6731fdf31e38e55a838bd557879"
+  },
+  "data/round2_2026-11-11/logs/P11c_tpch_q1_fused_sf10.stderr.log": {
+   "sha256_original": "3f67150ff5a385dfc04d770a12a9cb597a49f121037c439287beabc42b6ef12c",
+   "sha256_scrubbed": "91c92b2d4581a4780ed89dcf1cf2ae25ac550a331b8717430111d2ee2ceefe00"
+  },
+  "data/round2_2026-11-11/logs/P11c_tpch_q1_fused_sf10_CONTAMINATED_discard.stderr.log": {
+   "sha256_original": "d9ef74310a549bfeb7427758ed712e20693c2ab2ff013c27be031f9be681564e",
+   "sha256_scrubbed": "a84b6f63582e504527110fddfef18f44c4f92246e1b14ee68e61a3c829af3e78"
+  },
+  "data/round3_2026-11-11/command.txt": {
+   "sha256_original": "ad7110472ee730c2fbe90048c7f99021eb180153b25361ebe843af1c1c03466e",
+   "sha256_scrubbed": "55a5a28ae26cff176e2e1d271b34d6c55f27b8695a42f2b0eb9e8add99583801"
+  },
+  "data/round3_2026-11-11/logs/investigate_20m_hashjoin_anomaly.stderr.log": {
+   "sha256_original": "426038b1bec7eecb3a7e962a0d2e3a5230c36a3ccc647b8e4cb052895a745daf",
+   "sha256_scrubbed": "05bdf13298f53e19532e4398f5ed8a7d253e1889da683c7b545c129138b99f22"
+  },
+  "data/round4_2026-11-11/code/nvrtc_compile.py": {
+   "sha256_original": "31eca76c37b0cfc73d2e4502b54f44cdff60690688591658095b4d4601a4583c",
+   "sha256_scrubbed": "4af9d8d031ec003a648070da44149412fae64d0a47e3c71c0d6548ed708beaa8"
+  },
+  "data/round4_2026-11-11/code/toolchain_check.py": {
+   "sha256_original": "8712d69868bbc11bf01abc1a5237175c756107603f918b25dc38bd3a3fd860da",
+   "sha256_scrubbed": "5acad1154645dbe7f962595e12641c2b291ce69b3fb58934a1434ddec7350dbe"
+  },
+  "data/round4_2026-11-11/command.txt": {
+   "sha256_original": "578a38659ee521eb8328c24049ade652588a8e928210c9bb189f27e94a1d1601",
+   "sha256_scrubbed": "9cdd45fecb641ed22df09d9aa45fcce57b00bf7d60d05e08e88f37bfd14e3bec"
+  },
+  "data/round5_2026-11-11/code/nvrtc_compile.py": {
+   "sha256_original": "31eca76c37b0cfc73d2e4502b54f44cdff60690688591658095b4d4601a4583c",
+   "sha256_scrubbed": "4af9d8d031ec003a648070da44149412fae64d0a47e3c71c0d6548ed708beaa8"
+  },
+  "data/round5_2026-11-11/command.txt": {
+   "sha256_original": "7fef1fa9141370efc1aab7f1cfbf62265197ee4c5accbc8c792e0cbeafbc9f79",
+   "sha256_scrubbed": "d200e3ffdbbc0eb36e48113c50831d83b43165e401cc81ea25c971876d7d9273"
+  },
+  "data/round6_2026-11-11/code/nvrtc_compile.py": {
+   "sha256_original": "31eca76c37b0cfc73d2e4502b54f44cdff60690688591658095b4d4601a4583c",
+   "sha256_scrubbed": "4af9d8d031ec003a648070da44149412fae64d0a47e3c71c0d6548ed708beaa8"
+  },
+  "data/round6_2026-11-11/command.txt": {
+   "sha256_original": "0f0eb08767c20ca0d328c9afe3e6edddfe5a3c0ef62b364b224e261423f9a511",
+   "sha256_scrubbed": "4605a5faabadeb7e1010d2811baedca53cf61ad184b79f946a9ef6f0202d538e"
+  },
+  "data/round8_ijpp_review_2026-11-28/code/nvrtc_compile.py": {
+   "sha256_original": "31eca76c37b0cfc73d2e4502b54f44cdff60690688591658095b4d4601a4583c",
+   "sha256_scrubbed": "4af9d8d031ec003a648070da44149412fae64d0a47e3c71c0d6548ed708beaa8"
+  },
+  "data/round8_ijpp_review_2026-11-28/logs/P11c_tpch_q1_fused_v2_sf1.stderr.log": {
+   "sha256_original": "6ec891f4b85a2b3b5cdd39f47087998522e5ce9dbb3adca42ef3f8b299cb5b88",
+   "sha256_scrubbed": "3c763c3c30cd8e976b8d9a3d0b060787723c5452c8bbfd06a65520b8f316cce5"
+  },
+  "data/round8_ijpp_review_2026-11-28/logs/P11c_tpch_q1_fused_v2_sf10.stderr.log": {
+   "sha256_original": "e09052b8236b8fdbf3d75354ad17e130e39af47d72480736542ad7ad157daeba",
+   "sha256_scrubbed": "e3252e33fcdfe883db8ccfbad328405e1e9c1386cbe0e0d5249c7f3a2c0a768c"
+  },
+  "reverify/groupby_20M_50k.json.stderr.log": {
+   "sha256_original": "39ac6f17b2d02a2b268472370b04aed79ca6959ae02dd09ac2b400da70395e7f",
+   "sha256_scrubbed": "9aa92e70ce5c94b49673bea81f07778cf4523d67b69fde334a1f680dc6001ccc"
+  },
+  "reverify/join_50M.json.stderr.log": {
+   "sha256_original": "39ac6f17b2d02a2b268472370b04aed79ca6959ae02dd09ac2b400da70395e7f",
+   "sha256_scrubbed": "9aa92e70ce5c94b49673bea81f07778cf4523d67b69fde334a1f680dc6001ccc"
+  }
+ },
+ "note": "Local absolute paths were replaced by placeholders (%USERPROFILE%, <workspace>, <repo>/data); in code, the hard-coded site-packages folder became sysconfig's purelib path. No number changed: numbers.json was re-derived from the scrubbed files and is byte-identical. Per-round MANIFEST.md hashes refer to the original files, whose SHA-256 is listed here."
+}
