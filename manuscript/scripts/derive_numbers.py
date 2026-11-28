@@ -205,6 +205,8 @@ for t in ("co", "tr"):
     put(f"q1_fus_{t}_min", min(v), x2); put(f"q1_fus_{t}_max", max(v), x2)
 put("q1_sf10_fus_cv", st.pstdev(RAW["q1_sf10_fus"]["gpu_compute_times_s"]) / st.mean(RAW["q1_sf10_fus"]["gpu_compute_times_s"]) * 100, x1)
 put("q1_bg_cpu_min", min(ldq[k]["cpu_total_pct"]["mean"] for k in ldq if "tpch" in k), ".0f")
+put("q1_bg_wsl_min", min(ldq[k]["cpu_wsl_vmmem_pct_of_one_core"]["mean"] for k in ldq if "tpch" in k) / 100, x1)
+put("q1_bg_wsl_max", max(ldq[k]["cpu_wsl_vmmem_pct_of_one_core"]["mean"] for k in ldq if "tpch" in k) / 100, x1)
 put("q1_bg_cpu_max", max(ldq[k]["cpu_total_pct"]["mean"] for k in ldq if "tpch" in k), ".0f")
 put("oog_bg_cpu", ld["cpu_total_pct"]["mean"], ".0f"); put("oog_bg_wsl", ld["cpu_wsl_vmmem_pct_of_one_core"]["mean"] / 100, x1)
 put("oog_ov_slow4", o["results"]["overlapped"]["mean_elapsed_s"] / o4["results"]["overlapped"]["mean_elapsed_s"], x1)
