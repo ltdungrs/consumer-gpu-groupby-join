@@ -1,0 +1,118 @@
+{
+ "started": "2026-11-28T09:49:17+07:00",
+ "logical_cpus": 12,
+ "runs": {
+  "bench_p10_ooc_groupby.json": {
+   "cmd": "python bench_p10_ooc_groupby.py",
+   "start": "2026-11-28T09:49:28+07:00",
+   "end": "2026-11-28T09:50:11+07:00",
+   "returncode": 0,
+   "cpu_total_pct": {
+    "n": 33,
+    "mean": 70.18787878787882,
+    "max": 100.0,
+    "min": 15.2
+   },
+   "cpu_wsl_vmmem_pct_of_one_core": {
+    "n": 33,
+    "mean": 74.5939393939394,
+    "max": 115.7,
+    "min": 22.9
+   },
+   "gpu_util_pct": {
+    "n": 33,
+    "mean": 14.575757575757576,
+    "max": 77.0,
+    "min": 0.0
+   },
+   "gpu_sm_clock_mhz": {
+    "n": 33,
+    "mean": 665.9090909090909,
+    "max": 1455.0,
+    "min": 300.0
+   }
+  },
+  "P11c_tpch_q1_fused_v2_sf1.json": {
+   "cmd": "python bench_tpch_q1_fused.py 1 5",
+   "start": "2026-11-28T09:50:11+07:00",
+   "end": "2026-11-28T09:50:30+07:00",
+   "returncode": 0,
+   "cpu_total_pct": {
+    "n": 18,
+    "mean": 26.366666666666674,
+    "max": 67.0,
+    "min": 12.1
+   },
+   "cpu_wsl_vmmem_pct_of_one_core": {
+    "n": 18,
+    "mean": 101.07777777777778,
+    "max": 110.3,
+    "min": 84.1
+   },
+   "gpu_util_pct": {
+    "n": 18,
+    "mean": 3.5555555555555554,
+    "max": 15.0,
+    "min": 0.0
+   },
+   "gpu_sm_clock_mhz": {
+    "n": 18,
+    "mean": 903.3333333333334,
+    "max": 1455.0,
+    "min": 300.0
+   }
+  },
+  "P11c_tpch_q1_fused_v2_sf10.json": {
+   "cmd": "python bench_tpch_q1_fused.py 10 5",
+   "start": "2026-11-28T09:50:30+07:00",
+   "end": "2026-11-28T09:53:17+07:00",
+   "returncode": 0,
+   "cpu_total_pct": {
+    "n": 152,
+    "mean": 36.6388157894737,
+    "max": 100.0,
+    "min": 9.5
+   },
+   "cpu_wsl_vmmem_pct_of_one_core": {
+    "n": 152,
+    "mean": 76.70921052631577,
+    "max": 383.2,
+    "min": 0.0
+   },
+   "gpu_util_pct": {
+    "n": 152,
+    "mean": 4.552631578947368,
+    "max": 80.0,
+    "min": 0.0
+   },
+   "gpu_sm_clock_mhz": {
+    "n": 152,
+    "mean": 426.2171052631579,
+    "max": 1455.0,
+    "min": 300.0
+   }
+  }
+ },
+ "pre_run_10s": {
+  "cpu_total_pct": {
+   "n": 10,
+   "mean": 15.370000000000001,
+   "max": 23.7,
+   "min": 9.2
+  },
+  "cpu_wsl_vmmem_pct_of_one_core": {
+   "n": 10,
+   "mean": 91.76,
+   "max": 107.3,
+   "min": 0.0
+  },
+  "gpu_util_pct": {
+   "n": 10,
+   "mean": 3.4,
+   "max": 7.0,
+   "min": 0.0
+  }
+ },
+ "ended": "2026-11-28T09:53:17+07:00",
+ "note": "cpu_total_pct includes this benchmark; cpu_wsl_vmmem is the WSL VM (P10/H30 CPU work running concurrently), in percent of one logical CPU (psutil convention)."
+}

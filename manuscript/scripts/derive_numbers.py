@@ -1,6 +1,6 @@
 """Derive every number quoted in the manuscript from the committed run outputs.
 Data root: env P09_DATA, else ../../../experiment_data/feature_044_gpu_analytical_operators (repo layout),
-else ../../data (release layout). Round 8 (2026-11-28) holds the review re-runs. Re-verification outputs: env P09_REVERIFY, else ../../evidence/ijpp_reverify_2026-11-28
+else ../../data (release layout). Round 8 (2026-11-28, heavier background load) and round 9 (2026-11-28, lighter load, the one reported) hold the review re-runs. Re-verification outputs: env P09_REVERIFY, else ../../evidence/ijpp_reverify_2026-11-28
 (repo) or ../../reverify (release). Writes generated/numbers.json (id -> printed string) and generated/raw.json."""
 import json, os, re, statistics as st
 
@@ -115,7 +115,9 @@ put("sk_tr_min", min(skt), x1); put("sk_tr_max", max(skt), x1)
 # TPC-H Q1 (round 1 = five bincount calls; round 2 = fused kernel)
 for sf in (1, 10):
     u = L("round1_2026-11-11", "results", f"P11_tpch_q1_sf{sf}.json")
-    f = L("round8_ijpp_review_2026-11-28", "results", f"P11c_tpch_q1_fused_v2_sf{sf}.json")
+    f = L("round9_ijpp_quiet_rerun_2026-11-28", "results", f"P11c_tpch_q1_fused_v2_sf{sf}.json")
+    f8 = L("round8_ijpp_review_2026-11-28", "results", f"P11c_tpch_q1_fused_v2_sf{sf}.json")
+    put(f"q1_sf{sf}_fus8_tr", f8["speedup_transfer_x"], x2); put(f"q1_sf{sf}_fus8_co", f8["speedup_compute_x"], x2)
     f0 = L("round2_2026-11-11", "results", f"P11c_tpch_q1_fused_sf{sf}.json")
     put(f"q1_sf{sf}_fus0_tr", f0["speedup_transfer_x"], x2); put(f"q1_sf{sf}_fus0_co", f0["speedup_compute_x"], x2)
     RAW[f"q1_sf{sf}_unf"] = u; RAW[f"q1_sf{sf}_fus"] = f
@@ -187,12 +189,23 @@ o4 = L("round4_2026-11-11", "results", "bench_p10_ooc_groupby.json")
 put("oog4_duck", o4["duckdb_oracle_time_s"], x2); put("oog4_vsduck", o4["speedup_vs_duckdb_overlapped_x"], x2)
 put("oog4_ov", o4["results"]["overlapped"]["mean_elapsed_s"], x2); put("oog4_nv", o4["results"]["naive_sequential"]["mean_elapsed_s"], x2)
 put("oog4_ovl", o4["overlap_speedup_x"], x2)
-o = L("round8_ijpp_review_2026-11-28", "results", "bench_p10_ooc_groupby.json")
+o8 = L("round8_ijpp_review_2026-11-28", "results", "bench_p10_ooc_groupby.json")
+put("oog8_vsduck", o8["speedup_vs_duckdb_overlapped_x"], x2)
+ld8 = L("round8_ijpp_review_2026-11-28", "results", "load_metadata.json")["runs"]["bench_p10_ooc_groupby.json"]
+put("oog8_bg_wsl", ld8["cpu_wsl_vmmem_pct_of_one_core"]["mean"] / 100, x1)
+o = L("round9_ijpp_quiet_rerun_2026-11-28", "results", "bench_p10_ooc_groupby.json")
 RAW["ooc_gb"] = o
 pr8 = [d / g for d, g in zip(o["duckdb_times_s"], o["results"]["overlapped"]["elapsed_s_list"])]
 put("oog_vsduck_pmean", st.mean(pr8), x2); put("oog_vsduck_psd", st.pstdev(pr8), x2)
 put("oog_duck_sd", o["duckdb_std_s"], ".3f"); put("oog_duck_n", len(o["duckdb_times_s"]), "d")
-ld = L("round8_ijpp_review_2026-11-28", "results", "load_metadata.json")["runs"]["bench_p10_ooc_groupby.json"]
+ld = L("round9_ijpp_quiet_rerun_2026-11-28", "results", "load_metadata.json")["runs"]["bench_p10_ooc_groupby.json"]
+ldq = L("round9_ijpp_quiet_rerun_2026-11-28", "results", "load_metadata.json")["runs"]
+for t in ("co", "tr"):
+    v = [RAW[f"q1_sf{sf}_fus"][f"speedup_{'compute' if t == 'co' else 'transfer'}_x"] for sf in (1, 10)]
+    put(f"q1_fus_{t}_min", min(v), x2); put(f"q1_fus_{t}_max", max(v), x2)
+put("q1_sf10_fus_cv", st.pstdev(RAW["q1_sf10_fus"]["gpu_compute_times_s"]) / st.mean(RAW["q1_sf10_fus"]["gpu_compute_times_s"]) * 100, x1)
+put("q1_bg_cpu_min", min(ldq[k]["cpu_total_pct"]["mean"] for k in ldq if "tpch" in k), ".0f")
+put("q1_bg_cpu_max", max(ldq[k]["cpu_total_pct"]["mean"] for k in ldq if "tpch" in k), ".0f")
 put("oog_bg_cpu", ld["cpu_total_pct"]["mean"], ".0f"); put("oog_bg_wsl", ld["cpu_wsl_vmmem_pct_of_one_core"]["mean"] / 100, x1)
 put("oog_ov_slow4", o["results"]["overlapped"]["mean_elapsed_s"] / o4["results"]["overlapped"]["mean_elapsed_s"], x1)
 put("oog_duck_slow4", o["duckdb_mean_s"] / o4["duckdb_oracle_time_s"], x2)

@@ -1,0 +1,57 @@
+{
+  "n_total_rows": 440000000,
+  "n_groups": 50000,
+  "chunk_rows": 20000000,
+  "n_chunks": 22,
+  "total_dataset_bytes": 7040000000,
+  "total_dataset_gb": 7.04,
+  "gpu_vram_total_mib": 6144,
+  "duckdb_times_s": [
+    6.687420199858025,
+    7.028461300069466,
+    6.707327299984172
+  ],
+  "duckdb_mean_s": 6.807736266637221,
+  "duckdb_std_s": 0.15628761615817477,
+  "results": {
+    "naive_sequential": {
+      "elapsed_s_list": [
+        1.8387056000065058,
+        1.5325050000101328,
+        1.5904077000450343
+      ],
+      "mean_elapsed_s": 1.6538727666872244,
+      "std_elapsed_s": 0.13281707438543167,
+      "throughput_rows_per_s": 266042230.6132643,
+      "max_abs_diff_list": [
+        5.275069270282984e-11,
+        5.275069270282984e-11,
+        5.275069270282984e-11
+      ],
+      "max_abs_diff": 5.275069270282984e-11
+    },
+    "overlapped": {
+      "elapsed_s_list": [
+        0.9152249998878688,
+        0.9218766998965293,
+        0.9203606001101434
+      ],
+      "mean_elapsed_s": 0.9191540999648472,
+      "std_elapsed_s": 0.0028464024313454134,
+      "throughput_rows_per_s": 478701014.3531185,
+      "max_abs_diff_list": [
+        5.275069270282984e-11,
+        5.275069270282984e-11,
+        5.275069270282984e-11
+      ],
+      "max_abs_diff": 5.275069270282984e-11
+    }
+  },
+  "overlap_speedup_x": 1.7993422068731197,
+  "speedup_vs_duckdb_overlapped_x": 7.406523309744885,
+  "speedup_vs_duckdb_overlapped_x_per_duckdb_rep": [
+    7.275624620630842,
+    7.6466626220111165,
+    7.2972826865926965
+  ]
+}

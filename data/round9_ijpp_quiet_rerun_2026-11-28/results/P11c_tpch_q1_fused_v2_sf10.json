@@ -1,0 +1,58 @@
+{
+  "variant": "fused_single_pass_rawkernel_v2_resident_kernel_only",
+  "sf": 10.0,
+  "n_rows": 59986052,
+  "dbgen_time_s": 10.55040939990431,
+  "reps": 5,
+  "warmup_duckdb_s": 1.2079545999877155,
+  "warmup_gpu_transfer_s": 1.3354209999088198,
+  "warmup_gpu_compute_s": 0.16614270000718534,
+  "duckdb_times_s": [
+    0.6191549000795931,
+    0.5204264000058174,
+    0.5996429999358952,
+    0.5905840999912471,
+    0.6024184999987483
+  ],
+  "duckdb_mean_s": 0.5864453800022602,
+  "duckdb_std_s": 0.03427787963378798,
+  "gpu_transfer_times_s": [
+    0.5880819000303745,
+    0.7419073998462409,
+    0.6542807000223547,
+    0.6127403001300991,
+    0.6870846000965685
+  ],
+  "gpu_transfer_mean_s": 0.6568189800251275,
+  "gpu_compute_times_s": [
+    0.26956609985791147,
+    0.2696767000015825,
+    0.2696378999389708,
+    0.2707438000943512,
+    0.2697022999636829
+  ],
+  "gpu_compute_mean_s": 0.2698653599712998,
+  "gpu_compute_std_s": 0.00044161813409699876,
+  "speedup_transfer_x": 0.8928569329403742,
+  "speedup_compute_x": 2.173103580484093,
+  "max_abs_diffs_by_field": {
+    "('A', 'F').sum_qty": 0.0,
+    "('A', 'F').sum_base_price": 0.098388671875,
+    "('A', 'F').sum_disc_price": 0.05657958984375,
+    "('A', 'F').sum_charge": 0.08251953125,
+    "('N', 'F').sum_qty": 0.0,
+    "('N', 'F').sum_base_price": 0.0002117156982421875,
+    "('N', 'F').sum_disc_price": 0.00048828125,
+    "('N', 'F').sum_charge": 7.2479248046875e-05,
+    "('N', 'O').sum_qty": 0.0,
+    "('N', 'O').sum_base_price": 0.2509765625,
+    "('N', 'O').sum_disc_price": 0.23583984375,
+    "('N', 'O').sum_charge": 0.177001953125,
+    "('R', 'F').sum_qty": 0.0,
+    "('R', 'F').sum_base_price": 0.021484375,
+    "('R', 'F').sum_disc_price": 0.01641845703125,
+    "('R', 'F').sum_charge": 0.0216064453125
+  },
+  "max_abs_diff_overall": 0.2509765625,
+  "mismatched_keys": []
+}

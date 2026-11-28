@@ -1,0 +1,14 @@
+feature_044 round 9 (2026-11-28) -- repeat of round 8 on a quieter machine (user decision: H30 paused, P10 E1
+still running in WSL). Same laptop and software as rounds 1-8.
+
+code/ is a byte-identical copy of round8_ijpp_review_2026-11-28/code/ (same scripts, same commands). Run by
+code/run_round8.py under the shared GPU lock (acquired 2026-11-28 09:49:17+0700, released 09:53:18+0700):
+  python bench_p10_ooc_groupby.py > ../results/bench_p10_ooc_groupby.json
+  python bench_tpch_q1_fused.py 1 5  > ../results/P11c_tpch_q1_fused_v2_sf1.json
+  python bench_tpch_q1_fused.py 10 5 > ../results/P11c_tpch_q1_fused_v2_sf10.json
+All three exited 0 with no result mismatches.
+
+Background load (results/load_metadata.json): the WSL VM (P10 E1) used on average 0.7-1.0 logical cores
+(round 8: 1.9-2.7); total CPU utilisation including the benchmark averaged 70% (out-of-core run, which generates
+7 GB of input and runs 12-thread DuckDB), 26% (SF 1) and 37% (SF 10). The manuscript reports this round; rounds 4
+(idle, single DuckDB run) and 8 (heavier load) are kept as bracketing sessions.

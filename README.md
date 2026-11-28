@@ -13,7 +13,8 @@ scripts that regenerate every number, table and figure.
 | `data/round3_2026-11-11/` | Isolation of the 20-million-row hash-join outlier (GPU clock state) |
 | `data/round4_2026-11-11/` | Out-of-core GROUP BY+SUM, 440 M rows, NVRTC + CUDA Driver API, one stream vs double-buffered |
 | `data/round5_2026-11-11/`, `data/round6_2026-11-11/` | Out-of-core hash JOIN, 900 M keys; round 6 repeats DuckDB n=3 and is the one reported |
-| `data/round8_ijpp_review_2026-11-28/` | Review re-runs: out-of-core GROUP BY+SUM with DuckDB n=3 (`load_metadata.json` records the background CPU load), fused TPC-H Q1 with the kernel-only time measured on resident inputs |
+| `data/round8_ijpp_review_2026-11-28/` | Review re-runs under heavier background load: out-of-core GROUP BY+SUM with DuckDB n=3 (`load_metadata.json` records the background CPU load), fused TPC-H Q1 with the kernel-only time measured on resident inputs |
+| `data/round9_ijpp_quiet_rerun_2026-11-28/` | Same scripts as round 8, repeated with lighter background load; this is the session the paper reports |
 | `reverify/` | Local re-run of two sweep points on 2026-11-28 (`code/` = the worker scripts, `COMMAND.txt` = invocations), and the PCIe link query |
 | `manuscript/` | `manuscript.md` (paper text with `{{m:id}}` number tokens), `scripts/` that derive numbers, tables and figures |
 

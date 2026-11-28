@@ -96,6 +96,18 @@
    "sha256_original": "e09052b8236b8fdbf3d75354ad17e130e39af47d72480736542ad7ad157daeba",
    "sha256_scrubbed": "e3252e33fcdfe883db8ccfbad328405e1e9c1386cbe0e0d5249c7f3a2c0a768c"
   },
+  "data/round9_ijpp_quiet_rerun_2026-11-28/code/nvrtc_compile.py": {
+   "sha256_original": "31eca76c37b0cfc73d2e4502b54f44cdff60690688591658095b4d4601a4583c",
+   "sha256_scrubbed": "4af9d8d031ec003a648070da44149412fae64d0a47e3c71c0d6548ed708beaa8"
+  },
+  "data/round9_ijpp_quiet_rerun_2026-11-28/logs/P11c_tpch_q1_fused_v2_sf1.stderr.log": {
+   "sha256_original": "20320fd1af13e97d329b779548f31b0530829781583f9c49974a662670a53d9e",
+   "sha256_scrubbed": "e489e9d10ebb12ea56bb6fffd7dbd25445b591d862c0551b0c731f68fc3e9be9"
+  },
+  "data/round9_ijpp_quiet_rerun_2026-11-28/logs/P11c_tpch_q1_fused_v2_sf10.stderr.log": {
+   "sha256_original": "6f5b3232cc26792df04f7085f500add6001a36a2b9fd308ecb5371c73158bbec",
+   "sha256_scrubbed": "ed632703173afdfe2bc02e126dbc40154a8fd243352351035f0aa658f560e134"
+  },
   "reverify/groupby_20M_50k.json.stderr.log": {
    "sha256_original": "39ac6f17b2d02a2b268472370b04aed79ca6959ae02dd09ac2b400da70395e7f",
    "sha256_scrubbed": "9aa92e70ce5c94b49673bea81f07778cf4523d67b69fde334a1f680dc6001ccc"
